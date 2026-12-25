@@ -1,0 +1,274 @@
+TAP version 13
+# Subtest: all growth mappings and thresholds
+ok 1 - all growth mappings and thresholds
+  ---
+  duration_ms: 9.206239
+  type: 'test'
+  ...
+# Subtest: canonical PP and Z exclusions
+ok 2 - canonical PP and Z exclusions
+  ---
+  duration_ms: 0.289349
+  type: 'test'
+  ...
+# Subtest: item references
+ok 3 - item references
+  ---
+  duration_ms: 0.196051
+  type: 'test'
+  ...
+# Subtest: Petreon, PP, status and EXP validation
+ok 4 - Petreon, PP, status and EXP validation
+  ---
+  duration_ms: 4.664634
+  type: 'test'
+  ...
+# Subtest: reference isolation and complete form inventory
+ok 5 - reference isolation and complete form inventory
+  ---
+  duration_ms: 17.079192
+  type: 'test'
+  ...
+# Subtest: stone mappings and crystal ownership identity
+ok 6 - stone mappings and crystal ownership identity
+  ---
+  duration_ms: 0.246695
+  type: 'test'
+  ...
+# Subtest: B2 atomic rejection, stale revisions and alias duplicates
+ok 7 - B2 atomic rejection, stale revisions and alias duplicates
+  ---
+  duration_ms: 3.295118
+  type: 'test'
+  ...
+# Subtest: complete canonical PP coverage
+ok 8 - complete canonical PP coverage
+  ---
+  duration_ms: 10.069636
+  type: 'test'
+  ...
+# Subtest: all form slots classified without inventing hidden slots
+ok 9 - all form slots classified without inventing hidden slots
+  ---
+  duration_ms: 16.857403
+  type: 'test'
+  ...
+# Subtest: normalized item invariants
+ok 10 - normalized item invariants
+  ---
+  duration_ms: 5.382238
+  type: 'test'
+  ...
+# Subtest: C transfers preserve identity and stats
+ok 11 - C transfers preserve identity and stats
+  ---
+  duration_ms: 12.172428
+  type: 'test'
+  ...
+# Subtest: C full party acquisition and box movement
+ok 12 - C full party acquisition and box movement
+  ---
+  duration_ms: 10.985522
+  type: 'test'
+  ...
+# Subtest: C release confirmation, favorite and final member protection
+ok 13 - C release confirmation, favorite and final member protection
+  ---
+  duration_ms: 5.849149
+  type: 'test'
+  ...
+# Subtest: C expansion limit and atomic rejection
+ok 14 - C expansion limit and atomic rejection
+  ---
+  duration_ms: 20.445886
+  type: 'test'
+  ...
+# Subtest: C access and battle locks
+ok 15 - C access and battle locks
+  ---
+  duration_ms: 1.102001
+  type: 'test'
+  ...
+# Subtest: C reorder, rename and serialization
+ok 16 - C reorder, rename and serialization
+  ---
+  duration_ms: 4.130624
+  type: 'test'
+  ...
+# Subtest: C maximum capacity 966, overflow rejection and reuse
+ok 17 - C maximum capacity 966, overflow rejection and reuse
+  ---
+  duration_ms: 428.421724
+  type: 'test'
+  ...
+# Subtest: C automatic expansion and occupied slot rejection
+ok 18 - C automatic expansion and occupied slot rejection
+  ---
+  duration_ms: 44.970246
+  type: 'test'
+  ...
+# Subtest: C stale release token, held item and malformed ownership safeguards
+ok 19 - C stale release token, held item and malformed ownership safeguards
+  ---
+  duration_ms: 3.786045
+  type: 'test'
+  ...
+# Subtest: D equip exchange and release returns item
+ok 20 - D equip exchange and release returns item
+  ---
+  duration_ms: 12.25341
+  type: 'test'
+  ...
+# Subtest: D crystal shared ownership
+ok 21 - D crystal shared ownership
+  ---
+  duration_ms: 6.475305
+  type: 'test'
+  ...
+# Subtest: D shop funds gates and atomic rejection
+ok 22 - D shop funds gates and atomic rejection
+  ---
+  duration_ms: 3.51279
+  type: 'test'
+  ...
+# Subtest: D BP and authorization
+ok 23 - D BP and authorization
+  ---
+  duration_ms: 2.543816
+  type: 'test'
+  ...
+# Subtest: D resale and currency caps
+ok 24 - D resale and currency caps
+  ---
+  duration_ms: 2.651014
+  type: 'test'
+  ...
+# Subtest: D rewards and trainer authorization
+ok 25 - D rewards and trainer authorization
+  ---
+  duration_ms: 2.082432
+  type: 'test'
+  ...
+# Subtest: D unique lifetime purchase
+ok 26 - D unique lifetime purchase
+  ---
+  duration_ms: 1.856178
+  type: 'test'
+  ...
+# Subtest: D approved BP resale and conservation
+ok 27 - D approved BP resale and conservation
+  ---
+  duration_ms: 3.926833
+  type: 'test'
+  ...
+# Subtest: D authorized consumption cannot replay
+ok 28 - D authorized consumption cannot replay
+  ---
+  duration_ms: 2.311562
+  type: 'test'
+  ...
+# Subtest: D complete campaign stone offer references
+ok 29 - D complete campaign stone offer references
+  ---
+  duration_ms: 1.190122
+  type: 'test'
+  ...
+# Subtest: D bound economy fingerprint and isolation
+ok 30 - D bound economy fingerprint and isolation
+  ---
+  duration_ms: 286.820407
+  type: 'test'
+  ...
+# Subtest: D repeated inventory conservation and rejected overflow
+ok 31 - D repeated inventory conservation and rejected overflow
+  ---
+  duration_ms: 16.635956
+  type: 'test'
+  ...
+# Subtest: E durable reload, rotation and recovery
+ok 32 - E durable reload, rotation and recovery
+  ---
+  duration_ms: 21.857276
+  type: 'test'
+  ...
+# Subtest: E independent branches and chat selection
+ok 33 - E independent branches and chat selection
+  ---
+  duration_ms: 8.494534
+  type: 'test'
+  ...
+# Subtest: E portable export and duplicate rejection
+ok 34 - E portable export and duplicate rejection
+  ---
+  duration_ms: 4.37753
+  type: 'test'
+  ...
+# Subtest: E concurrent transactions cannot overwrite
+ok 35 - E concurrent transactions cannot overwrite
+  ---
+  duration_ms: 4.640479
+  type: 'test'
+  ...
+# Subtest: E failed write and corrupt storage fail closed
+ok 36 - E failed write and corrupt storage fail closed
+  ---
+  duration_ms: 3.381756
+  type: 'test'
+  ...
+# Subtest: RC1 portable copy preserves gameplay and rejects tampering
+ok 37 - RC1 portable copy preserves gameplay and rejects tampering
+  ---
+  duration_ms: 6.673358
+  type: 'test'
+  ...
+# Subtest: create and calculate HP
+ok 38 - create and calculate HP
+  ---
+  duration_ms: 4.729551
+  type: 'test'
+  ...
+# Subtest: invalid IV, EV, ability and unresolved PP rejected atomically
+ok 39 - invalid IV, EV, ability and unresolved PP rejected atomically
+  ---
+  duration_ms: 2.211193
+  type: 'test'
+  ...
+# Subtest: party capacity and unique identity
+ok 40 - party capacity and unique identity
+  ---
+  duration_ms: 3.304942
+  type: 'test'
+  ...
+# Subtest: development capability and stale revision
+ok 41 - development capability and stale revision
+  ---
+  duration_ms: 0.98602
+  type: 'test'
+  ...
+# Subtest: serialization, isolation and corrupted save rejection
+ok 42 - serialization, isolation and corrupted save rejection
+  ---
+  duration_ms: 1.432831
+  type: 'test'
+  ...
+# Subtest: duplicate ownership and wrong snapshot rejected
+ok 43 - duplicate ownership and wrong snapshot rejected
+  ---
+  duration_ms: 0.741308
+  type: 'test'
+  ...
+# Subtest: setup cannot finish with empty party
+ok 44 - setup cannot finish with empty party
+  ---
+  duration_ms: 1.799489
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 954.285568

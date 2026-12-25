@@ -1,0 +1,9 @@
+{
+  "display_name": "Mega-Verse Companion (0.2.0 RC1)",
+  "version": "0.2.0-rc.1",
+  "author": "Mega-Verse Project",
+  "loading_order": 70,
+  "js": "index.js",
+  "requires": [],
+  "auto_update": false
+}
