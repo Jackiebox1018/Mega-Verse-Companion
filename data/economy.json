@@ -1,0 +1,1567 @@
+{
+  "schema": "mvc.economy/1",
+  "source": "UBS_UFM_Base_Through_RR_Start_2_0",
+  "shops": [
+    {
+      "id": "standard-mart",
+      "sourceUid": 5,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "poke-ball",
+          "price": 200,
+          "minTrials": 0
+        },
+        {
+          "itemId": "potion",
+          "price": 200,
+          "minTrials": 0
+        },
+        {
+          "itemId": "antidote",
+          "price": 200,
+          "minTrials": 0
+        },
+        {
+          "itemId": "paralyze-heal",
+          "price": 300,
+          "minTrials": 0
+        },
+        {
+          "itemId": "awakening",
+          "price": 100,
+          "minTrials": 0
+        },
+        {
+          "itemId": "burn-heal",
+          "price": 300,
+          "minTrials": 0
+        },
+        {
+          "itemId": "ice-heal",
+          "price": 100,
+          "minTrials": 0
+        },
+        {
+          "itemId": "escape-rope",
+          "price": 1000,
+          "minTrials": 0
+        },
+        {
+          "itemId": "repel",
+          "price": 400,
+          "minTrials": 0
+        },
+        {
+          "itemId": "great-ball",
+          "price": 600,
+          "minTrials": 1
+        },
+        {
+          "itemId": "super-potion",
+          "price": 700,
+          "minTrials": 1
+        },
+        {
+          "itemId": "poke-toy",
+          "price": 100,
+          "minTrials": 1
+        },
+        {
+          "itemId": "revive",
+          "price": 2000,
+          "minTrials": 2
+        },
+        {
+          "itemId": "honey",
+          "price": 300,
+          "minTrials": 2
+        },
+        {
+          "itemId": "super-repel",
+          "price": 700,
+          "minTrials": 3
+        },
+        {
+          "itemId": "adrenaline-orb",
+          "price": 300,
+          "minTrials": 3
+        },
+        {
+          "itemId": "ultra-ball",
+          "price": 800,
+          "minTrials": 4
+        },
+        {
+          "itemId": "hyper-potion",
+          "price": 1500,
+          "minTrials": 4
+        },
+        {
+          "itemId": "full-heal",
+          "price": 400,
+          "minTrials": 5
+        },
+        {
+          "itemId": "max-repel",
+          "price": 900,
+          "minTrials": 5
+        },
+        {
+          "itemId": "max-potion",
+          "price": 2500,
+          "minTrials": 6
+        },
+        {
+          "itemId": "full-restore",
+          "price": 3000,
+          "minTrials": 7
+        }
+      ]
+    },
+    {
+      "id": "hauoli-marina-vending",
+      "sourceUid": 12,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "fresh-water",
+          "price": 200,
+          "gate": "marina-vending-repaired"
+        }
+      ]
+    },
+    {
+      "id": "game-freak-vending",
+      "sourceUid": 314,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "fresh-water",
+          "price": 150
+        }
+      ]
+    },
+    {
+      "id": "paniola-specialty",
+      "sourceUid": 320,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "repeat-ball",
+          "price": 1000
+        },
+        {
+          "itemId": "timer-ball",
+          "price": 1000
+        },
+        {
+          "itemId": "net-ball",
+          "price": 1000
+        }
+      ]
+    },
+    {
+      "id": "big-wave-bp",
+      "sourceUid": 18,
+      "currency": "bp",
+      "offers": [
+        {
+          "itemId": "berry-juice",
+          "price": 1
+        },
+        {
+          "itemId": "full-heal",
+          "price": 1
+        },
+        {
+          "itemId": "max-potion",
+          "price": 2
+        },
+        {
+          "itemId": "hp-up",
+          "price": 2
+        },
+        {
+          "itemId": "protein",
+          "price": 2
+        },
+        {
+          "itemId": "iron",
+          "price": 2
+        },
+        {
+          "itemId": "calcium",
+          "price": 2
+        },
+        {
+          "itemId": "zinc",
+          "price": 2
+        },
+        {
+          "itemId": "carbos",
+          "price": 2
+        },
+        {
+          "itemId": "ether",
+          "price": 4
+        },
+        {
+          "itemId": "max-revive",
+          "price": 24
+        },
+        {
+          "itemId": "rare-candy",
+          "price": 48
+        },
+        {
+          "itemId": "pp-up",
+          "price": 48
+        }
+      ]
+    },
+    {
+      "id": "mall-antiquities",
+      "sourceUid": 14,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "adamant-orb",
+          "price": 10000,
+          "unique": true,
+          "gate": "mall-open"
+        },
+        {
+          "itemId": "lustrous-orb",
+          "price": 10000,
+          "unique": true,
+          "gate": "mall-open"
+        },
+        {
+          "itemId": "griseous-orb",
+          "price": 10000,
+          "unique": true,
+          "gate": "mall-open"
+        },
+        {
+          "itemId": "red-orb",
+          "price": 10000,
+          "unique": true,
+          "gate": "mall-open"
+        },
+        {
+          "itemId": "blue-orb",
+          "price": 10000,
+          "unique": true,
+          "gate": "mall-open"
+        },
+        {
+          "itemId": "sky-plate",
+          "price": 10000,
+          "unique": true,
+          "gate": "nanu-defeated"
+        },
+        {
+          "itemId": "zap-plate",
+          "price": 10000,
+          "unique": true,
+          "gate": "nanu-defeated"
+        },
+        {
+          "itemId": "stone-plate",
+          "price": 10000,
+          "unique": true,
+          "gate": "nanu-defeated"
+        },
+        {
+          "itemId": "iron-plate",
+          "price": 10000,
+          "unique": true,
+          "gate": "nanu-defeated"
+        },
+        {
+          "itemId": "fist-plate",
+          "price": 10000,
+          "unique": true,
+          "gate": "nanu-defeated"
+        },
+        {
+          "itemId": "dread-plate",
+          "price": 10000,
+          "unique": true,
+          "gate": "nanu-defeated"
+        },
+        {
+          "itemId": "splash-plate",
+          "price": 10000,
+          "unique": true,
+          "gate": "nanu-defeated"
+        },
+        {
+          "itemId": "pixie-plate",
+          "price": 10000,
+          "unique": true,
+          "gate": "nanu-defeated"
+        }
+      ]
+    },
+    {
+      "id": "battle-tree-items",
+      "sourceUid": 462,
+      "currency": "bp",
+      "offers": [
+        {
+          "itemId": "kings-rock",
+          "price": 32,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "deep-sea-tooth",
+          "price": 32,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "deep-sea-scale",
+          "price": 32,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "dragon-scale",
+          "price": 32,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "up-grade",
+          "price": 32,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "dubious-disc",
+          "price": 32,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "protector",
+          "price": 32,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "electirizer",
+          "price": 32,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "magmarizer",
+          "price": 32,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "reaper-cloth",
+          "price": 32,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "whipped-dream",
+          "price": 32,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "sachet",
+          "price": 32,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "toxic-orb",
+          "price": 16,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "flame-orb",
+          "price": 16,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "iron-ball",
+          "price": 16,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "ring-target",
+          "price": 16,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "white-herb",
+          "price": 24,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "mental-herb",
+          "price": 24,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "power-herb",
+          "price": 24,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "focus-sash",
+          "price": 32,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "air-balloon",
+          "price": 32,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "red-card",
+          "price": 32,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "eject-button",
+          "price": 32,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "weakness-policy",
+          "price": 32,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "choice-band",
+          "price": 48,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "choice-specs",
+          "price": 48,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "choice-scarf",
+          "price": 48,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "life-orb",
+          "price": 48,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "rocky-helmet",
+          "price": 48,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "assault-vest",
+          "price": 48,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "safety-goggles",
+          "price": 48,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "terrain-extender",
+          "price": 48,
+          "gate": "battle-tree-open"
+        },
+        {
+          "itemId": "protective-pads",
+          "price": 48,
+          "gate": "battle-tree-open"
+        }
+      ]
+    },
+    {
+      "id": "battle-tree-stones",
+      "sourceUid": 462,
+      "currency": "bp",
+      "offers": [
+        {
+          "itemId": "blazikenite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:blazikenite"
+        },
+        {
+          "itemId": "gardevoirite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:gardevoirite"
+        },
+        {
+          "itemId": "gengarite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:gengarite"
+        },
+        {
+          "itemId": "latiasite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:latiasite"
+        },
+        {
+          "itemId": "latiosite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:latiosite"
+        },
+        {
+          "itemId": "lucarionite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:lucarionite"
+        },
+        {
+          "itemId": "mawilite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:mawilite"
+        },
+        {
+          "itemId": "medichamite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:medichamite"
+        },
+        {
+          "itemId": "metagrossite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:metagrossite"
+        },
+        {
+          "itemId": "mewtwonite-x",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:mewtwonite-x"
+        },
+        {
+          "itemId": "mewtwonite-y",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:mewtwonite-y"
+        },
+        {
+          "itemId": "salamencite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:salamencite"
+        },
+        {
+          "itemId": "scizorite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:scizorite"
+        },
+        {
+          "itemId": "slowbronite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:slowbronite"
+        },
+        {
+          "itemId": "swampertite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:swampertite"
+        },
+        {
+          "itemId": "tyranitarite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:tyranitarite"
+        },
+        {
+          "itemId": "magearnite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:magearnite"
+        },
+        {
+          "itemId": "mimikyuite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:mimikyuite"
+        },
+        {
+          "itemId": "blastoisinite-g",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:blastoisinite-g"
+        },
+        {
+          "itemId": "charizardite-g",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:charizardite-g"
+        },
+        {
+          "itemId": "eeveeite-g",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:eeveeite-g"
+        },
+        {
+          "itemId": "absolite-z",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:absolite-z"
+        },
+        {
+          "itemId": "chandelurite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:chandelurite"
+        },
+        {
+          "itemId": "darkranite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:darkranite"
+        },
+        {
+          "itemId": "delphoxite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:delphoxite"
+        },
+        {
+          "itemId": "dragalgite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:dragalgite"
+        },
+        {
+          "itemId": "dragoninite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:dragoninite"
+        },
+        {
+          "itemId": "eelektrossite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:eelektrossite"
+        },
+        {
+          "itemId": "garchompite-z",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:garchompite-z"
+        },
+        {
+          "itemId": "greninjite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:greninjite"
+        },
+        {
+          "itemId": "heatranite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:heatranite"
+        },
+        {
+          "itemId": "lucarionite-z",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:lucarionite-z"
+        },
+        {
+          "itemId": "raichunite-y",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:raichunite-y"
+        },
+        {
+          "itemId": "starminite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:starminite"
+        },
+        {
+          "itemId": "zeraorite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:zeraorite"
+        },
+        {
+          "itemId": "zygardite",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:zygardite"
+        },
+        {
+          "itemId": "snorlaxite-g",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:snorlaxite-g"
+        },
+        {
+          "itemId": "venusaurite-g",
+          "price": 64,
+          "gate": "battle-tree-open",
+          "unique": true,
+          "profileGate": "mega:venusaurite-g"
+        }
+      ]
+    },
+    {
+      "id": "route-2-specialty",
+      "sourceUid": 16,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "super-potion",
+          "price": 700
+        },
+        {
+          "itemId": "heal-ball",
+          "price": 300
+        },
+        {
+          "itemId": "nest-ball",
+          "price": 1000
+        },
+        {
+          "itemId": "luxury-ball",
+          "price": 1000
+        },
+        {
+          "itemId": "x-speed",
+          "price": 1000
+        },
+        {
+          "itemId": "x-attack",
+          "price": 1000
+        },
+        {
+          "itemId": "x-accuracy",
+          "price": 1000
+        },
+        {
+          "itemId": "x-sp-atk",
+          "price": 1000
+        },
+        {
+          "itemId": "dire-hit",
+          "price": 1000
+        },
+        {
+          "itemId": "x-defense",
+          "price": 2000
+        },
+        {
+          "itemId": "x-sp-def",
+          "price": 2000
+        },
+        {
+          "itemId": "guard-spec",
+          "price": 1500
+        }
+      ]
+    },
+    {
+      "id": "heahea-tms",
+      "sourceUid": 312,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "tm16",
+          "price": 10000,
+          "unique": true
+        },
+        {
+          "itemId": "tm17",
+          "price": 10000,
+          "unique": true
+        },
+        {
+          "itemId": "tm20",
+          "price": 10000,
+          "unique": true
+        },
+        {
+          "itemId": "tm33",
+          "price": 10000,
+          "unique": true
+        },
+        {
+          "itemId": "tm70",
+          "price": 30000,
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "royal-tms",
+      "sourceUid": 336,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "tm07",
+          "price": 50000,
+          "unique": true
+        },
+        {
+          "itemId": "tm11",
+          "price": 50000,
+          "unique": true
+        },
+        {
+          "itemId": "tm18",
+          "price": 50000,
+          "unique": true
+        },
+        {
+          "itemId": "tm37",
+          "price": 50000,
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "konikoni-tms",
+      "sourceUid": 353,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "tm09",
+          "price": 10000,
+          "unique": true
+        },
+        {
+          "itemId": "tm40",
+          "price": 10000,
+          "unique": true
+        },
+        {
+          "itemId": "tm47",
+          "price": 10000,
+          "unique": true
+        },
+        {
+          "itemId": "tm51",
+          "price": 10000,
+          "unique": true
+        },
+        {
+          "itemId": "tm78",
+          "price": 10000,
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "seafolk-tms",
+      "sourceUid": 432,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "tm04",
+          "price": 10000,
+          "unique": true
+        },
+        {
+          "itemId": "tm14",
+          "price": 30000,
+          "unique": true
+        },
+        {
+          "itemId": "tm15",
+          "price": 50000,
+          "unique": true
+        },
+        {
+          "itemId": "tm22",
+          "price": 10000,
+          "unique": true
+        },
+        {
+          "itemId": "tm25",
+          "price": 30000,
+          "unique": true
+        },
+        {
+          "itemId": "tm34",
+          "price": 10000,
+          "unique": true
+        },
+        {
+          "itemId": "tm38",
+          "price": 30000,
+          "unique": true
+        },
+        {
+          "itemId": "tm52",
+          "price": 30000,
+          "unique": true
+        },
+        {
+          "itemId": "tm68",
+          "price": 50000,
+          "unique": true
+        },
+        {
+          "itemId": "tm71",
+          "price": 30000,
+          "unique": true
+        }
+      ]
+    },
+    {
+      "id": "konikoni-incense",
+      "sourceUid": 353,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "sea-incense",
+          "price": 2000
+        },
+        {
+          "itemId": "lax-incense",
+          "price": 5000
+        },
+        {
+          "itemId": "rose-incense",
+          "price": 2000
+        },
+        {
+          "itemId": "pure-incense",
+          "price": 6000
+        },
+        {
+          "itemId": "rock-incense",
+          "price": 2000
+        },
+        {
+          "itemId": "odd-incense",
+          "price": 2000
+        },
+        {
+          "itemId": "luck-incense",
+          "price": 11000
+        },
+        {
+          "itemId": "full-incense",
+          "price": 5000
+        },
+        {
+          "itemId": "wave-incense",
+          "price": 2000
+        }
+      ]
+    },
+    {
+      "id": "konikoni-herbs",
+      "sourceUid": 353,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "heal-powder",
+          "price": 300
+        },
+        {
+          "itemId": "energy-powder",
+          "price": 500
+        },
+        {
+          "itemId": "energy-root",
+          "price": 1200
+        },
+        {
+          "itemId": "revival-herb",
+          "price": 2800
+        }
+      ]
+    },
+    {
+      "id": "olivia-stones",
+      "sourceUid": 354,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "fire-stone",
+          "price": 3000
+        },
+        {
+          "itemId": "thunder-stone",
+          "price": 3000
+        },
+        {
+          "itemId": "water-stone",
+          "price": 3000
+        },
+        {
+          "itemId": "leaf-stone",
+          "price": 3000
+        }
+      ]
+    },
+    {
+      "id": "olivia-fossils-ubs",
+      "sourceUid": 354,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "skull-fossil",
+          "price": 7000,
+          "unique": true,
+          "gate": "version:ubs"
+        },
+        {
+          "itemId": "cover-fossil",
+          "price": 7000,
+          "unique": true,
+          "gate": "version:ubs"
+        },
+        {
+          "itemId": "helix-fossil",
+          "price": 7000,
+          "unique": true,
+          "gate": "version:ubs"
+        },
+        {
+          "itemId": "claw-fossil",
+          "price": 7000,
+          "unique": true,
+          "gate": "version:ubs"
+        },
+        {
+          "itemId": "jaw-fossil",
+          "price": 7000,
+          "unique": true,
+          "gate": "version:ubs"
+        }
+      ]
+    },
+    {
+      "id": "olivia-fossils-ufm",
+      "sourceUid": 354,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "plume-fossil",
+          "price": 7000,
+          "unique": true,
+          "gate": "version:ufm"
+        },
+        {
+          "itemId": "armor-fossil",
+          "price": 7000,
+          "unique": true,
+          "gate": "version:ufm"
+        },
+        {
+          "itemId": "dome-fossil",
+          "price": 7000,
+          "unique": true,
+          "gate": "version:ufm"
+        },
+        {
+          "itemId": "root-fossil",
+          "price": 7000,
+          "unique": true,
+          "gate": "version:ufm"
+        },
+        {
+          "itemId": "sail-fossil",
+          "price": 7000,
+          "unique": true,
+          "gate": "version:ufm"
+        }
+      ]
+    },
+    {
+      "id": "malie-flea-ubs",
+      "sourceUid": 384,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "shiny-stone",
+          "price": 3000,
+          "gate": "nanu-and-ubs"
+        }
+      ]
+    },
+    {
+      "id": "malie-flea-ufm",
+      "sourceUid": 384,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "dusk-stone",
+          "price": 3000,
+          "gate": "nanu-and-ufm"
+        }
+      ]
+    },
+    {
+      "id": "route-8-vending",
+      "sourceUid": 344,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "fresh-water",
+          "price": 400
+        },
+        {
+          "itemId": "soda-pop",
+          "price": 600
+        }
+      ]
+    },
+    {
+      "id": "malie-vending",
+      "sourceUid": 384,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "fresh-water",
+          "price": 200
+        },
+        {
+          "itemId": "soda-pop",
+          "price": 300
+        },
+        {
+          "itemId": "lemonade",
+          "price": 350
+        }
+      ]
+    },
+    {
+      "id": "haina-vending",
+      "sourceUid": 399,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "fresh-water",
+          "price": 400
+        },
+        {
+          "itemId": "soda-pop",
+          "price": 600
+        },
+        {
+          "itemId": "lemonade",
+          "price": 700
+        }
+      ]
+    },
+    {
+      "id": "route-8-specialty",
+      "sourceUid": 344,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "quick-ball",
+          "price": 1000
+        },
+        {
+          "itemId": "dusk-ball",
+          "price": 1000
+        },
+        {
+          "itemId": "dive-ball",
+          "price": 1000
+        },
+        {
+          "itemId": "x-speed",
+          "price": 1000
+        },
+        {
+          "itemId": "x-attack",
+          "price": 1000
+        },
+        {
+          "itemId": "dire-hit",
+          "price": 1000
+        },
+        {
+          "itemId": "x-accuracy",
+          "price": 1000
+        },
+        {
+          "itemId": "x-sp-atk",
+          "price": 1000
+        },
+        {
+          "itemId": "x-defense",
+          "price": 2000
+        },
+        {
+          "itemId": "x-sp-def",
+          "price": 2000
+        },
+        {
+          "itemId": "guard-spec",
+          "price": 1500
+        }
+      ]
+    },
+    {
+      "id": "tapu-specialty",
+      "sourceUid": 403,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "x-speed",
+          "price": 1000
+        },
+        {
+          "itemId": "x-attack",
+          "price": 1000
+        },
+        {
+          "itemId": "dire-hit",
+          "price": 1000
+        },
+        {
+          "itemId": "x-accuracy",
+          "price": 1000
+        },
+        {
+          "itemId": "x-sp-atk",
+          "price": 1000
+        },
+        {
+          "itemId": "x-defense",
+          "price": 2000
+        },
+        {
+          "itemId": "x-sp-def",
+          "price": 2000
+        },
+        {
+          "itemId": "guard-spec",
+          "price": 1500
+        }
+      ]
+    },
+    {
+      "id": "heahea-beach-bp",
+      "sourceUid": 316,
+      "currency": "bp",
+      "offers": [
+        {
+          "itemId": "berry-juice",
+          "price": 1
+        },
+        {
+          "itemId": "full-heal",
+          "price": 1
+        },
+        {
+          "itemId": "max-potion",
+          "price": 2
+        },
+        {
+          "itemId": "hp-up",
+          "price": 2
+        },
+        {
+          "itemId": "protein",
+          "price": 2
+        },
+        {
+          "itemId": "iron",
+          "price": 2
+        },
+        {
+          "itemId": "calcium",
+          "price": 2
+        },
+        {
+          "itemId": "zinc",
+          "price": 2
+        },
+        {
+          "itemId": "carbos",
+          "price": 2
+        },
+        {
+          "itemId": "ether",
+          "price": 4
+        },
+        {
+          "itemId": "max-revive",
+          "price": 24
+        },
+        {
+          "itemId": "rare-candy",
+          "price": 48
+        },
+        {
+          "itemId": "pp-up",
+          "price": 48
+        }
+      ]
+    },
+    {
+      "id": "ulaula-beach-bp",
+      "sourceUid": 397,
+      "currency": "bp",
+      "offers": [
+        {
+          "itemId": "berry-juice",
+          "price": 1
+        },
+        {
+          "itemId": "full-heal",
+          "price": 1
+        },
+        {
+          "itemId": "max-potion",
+          "price": 2
+        },
+        {
+          "itemId": "hp-up",
+          "price": 2
+        },
+        {
+          "itemId": "protein",
+          "price": 2
+        },
+        {
+          "itemId": "iron",
+          "price": 2
+        },
+        {
+          "itemId": "calcium",
+          "price": 2
+        },
+        {
+          "itemId": "zinc",
+          "price": 2
+        },
+        {
+          "itemId": "carbos",
+          "price": 2
+        },
+        {
+          "itemId": "ether",
+          "price": 4
+        },
+        {
+          "itemId": "max-revive",
+          "price": 24
+        },
+        {
+          "itemId": "rare-candy",
+          "price": 48
+        },
+        {
+          "itemId": "pp-up",
+          "price": 48
+        }
+      ]
+    },
+    {
+      "id": "hauoli-malasada",
+      "sourceUid": 11,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "big-malasada",
+          "price": 350
+        }
+      ]
+    },
+    {
+      "id": "royal-malasada",
+      "sourceUid": 336,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "big-malasada",
+          "price": 350
+        }
+      ]
+    },
+    {
+      "id": "malie-malasada",
+      "sourceUid": 383,
+      "currency": "money",
+      "offers": [
+        {
+          "itemId": "big-malasada",
+          "price": 350
+        }
+      ]
+    }
+  ],
+  "resale": {
+    "poke-ball": 100,
+    "potion": 100,
+    "antidote": 100,
+    "paralyze-heal": 150,
+    "awakening": 50,
+    "burn-heal": 150,
+    "ice-heal": 50,
+    "escape-rope": 500,
+    "repel": 200,
+    "great-ball": 300,
+    "super-potion": 350,
+    "poke-toy": 50,
+    "revive": 1000,
+    "honey": 150,
+    "super-repel": 350,
+    "adrenaline-orb": 150,
+    "ultra-ball": 400,
+    "hyper-potion": 750,
+    "full-heal": 200,
+    "max-repel": 450,
+    "max-potion": 1250,
+    "full-restore": 1500,
+    "fresh-water": 100,
+    "repeat-ball": 500,
+    "timer-ball": 500,
+    "net-ball": 500,
+    "adamant-orb": 5000,
+    "lustrous-orb": 5000,
+    "griseous-orb": 5000,
+    "red-orb": 5000,
+    "blue-orb": 5000,
+    "sky-plate": 5000,
+    "zap-plate": 5000,
+    "stone-plate": 5000,
+    "iron-plate": 5000,
+    "fist-plate": 5000,
+    "dread-plate": 5000,
+    "splash-plate": 5000,
+    "pixie-plate": 5000,
+    "hp-up": 5000,
+    "protein": 5000,
+    "iron": 5000,
+    "calcium": 5000,
+    "zinc": 5000,
+    "carbos": 5000,
+    "ability-capsule": 5000,
+    "choice-band": 2000,
+    "choice-specs": 2000,
+    "choice-scarf": 2000,
+    "life-orb": 2000,
+    "rocky-helmet": 2000,
+    "assault-vest": 2000,
+    "safety-goggles": 2000,
+    "terrain-extender": 2000,
+    "protective-pads": 2000,
+    "toxic-orb": 2000,
+    "flame-orb": 2000,
+    "iron-ball": 2000,
+    "ring-target": 2000,
+    "white-herb": 2000,
+    "mental-herb": 2000,
+    "power-herb": 2000,
+    "focus-sash": 2000,
+    "air-balloon": 2000,
+    "red-card": 2000,
+    "eject-button": 2000,
+    "weakness-policy": 2000,
+    "protector": 1000,
+    "electirizer": 1000,
+    "magmarizer": 1000,
+    "reaper-cloth": 1000,
+    "whipped-dream": 1000,
+    "sachet": 1000,
+    "up-grade": 1000,
+    "dubious-disc": 1000,
+    "razor-claw": 1000,
+    "razor-fang": 1000,
+    "prism-scale": 1000,
+    "kings-rock": 1000,
+    "metal-coat": 1000,
+    "dragon-scale": 1000,
+    "deep-sea-tooth": 1000,
+    "deep-sea-scale": 1000,
+    "power-weight": 1500,
+    "power-bracer": 1500,
+    "power-belt": 1500,
+    "power-lens": 1500,
+    "power-band": 1500,
+    "power-anklet": 1500,
+    "rare-candy": 2400,
+    "pp-up": 4900,
+    "heal-ball": 150,
+    "nest-ball": 500,
+    "luxury-ball": 500,
+    "x-speed": 500,
+    "x-attack": 500,
+    "x-accuracy": 500,
+    "x-sp-atk": 500,
+    "dire-hit": 500,
+    "x-defense": 1000,
+    "x-sp-def": 1000,
+    "guard-spec": 750,
+    "sea-incense": 1000,
+    "lax-incense": 2500,
+    "rose-incense": 1000,
+    "pure-incense": 3000,
+    "rock-incense": 1000,
+    "odd-incense": 1000,
+    "luck-incense": 5500,
+    "full-incense": 2500,
+    "wave-incense": 1000,
+    "heal-powder": 150,
+    "energy-powder": 250,
+    "energy-root": 600,
+    "revival-herb": 1400,
+    "fire-stone": 1500,
+    "thunder-stone": 1500,
+    "water-stone": 1500,
+    "leaf-stone": 1500,
+    "shiny-stone": 1500,
+    "dusk-stone": 1500,
+    "soda-pop": 300,
+    "lemonade": 175,
+    "quick-ball": 500,
+    "dusk-ball": 500,
+    "dive-ball": 500,
+    "big-malasada": 175
+  }
+}

@@ -1,0 +1,764 @@
+10,000,000 Volt Thunderbolt: 1
+Absorb: 15
+Abyssal Web Entombment: —
+Accelerock: 20
+Acid: 30
+Acid Armor: 20
+Acid Downpour: 1
+Acid Spray: 20
+Acrobatics: 15
+Acupressure: 30
+Aerial Ace: 20
+Aero-Shot: 15
+Aeroblast: 5
+After You: 15
+Agility: 30
+Air Cutter: 25
+Air Slash: 15
+All-Out Pummeling: 1
+Ally Switch: 15
+Amnesia: 20
+Ancestral Flame Requiem: —
+Anchor Shot: 20
+Ancient Power: 5
+Aqua Jet: 20
+Aqua Ring: 20
+Aqua Tail: 10
+Arm Thrust: 20
+Aromatherapy: 5
+Aromatic Mist: 20
+Assist: 20
+Assurance: 10
+Astonish: 15
+Attack Order: 15
+Attract: 15
+Aura Sphere: 20
+Aurora Beam: 20
+Aurora Veil: 20
+Autotomize: 15
+Avalanche: 10
+Baby-Doll Eyes: 30
+Baddy Bad: 15
+Baneful Bunker: 10
+Barrage: 20
+Barrier: 20
+Baton Pass: 40
+Beak Blast: 15
+Beat Up: 10
+Belch: 10
+Belly Drum: 10
+Bestow: 15
+Bide: 10
+Bind: 20
+Bite: 25
+Black Hole Eclipse: 1
+Blast Burn: 5
+Blaze Kick: 10
+Blizzard: 5
+Block: 5
+Bloom Doom: 1
+Blue Flare: 5
+Blue Moon: 5
+Body Press: 10
+Body Slam: 15
+Boiling Fangs: 10
+Bolt Strike: 5
+Bone Club: 20
+Bone Rush: 10
+Bonemerang: 10
+Boomburst: 10
+Bounce: 5
+Bouncy Bubble: 15
+Bravado: 20
+Brave Bird: 15
+Breakneck Blitz: 1
+Brick Break: 15
+Brine: 10
+Brutal Swing: 20
+Bubble: 30
+Bubble Beam: 20
+Bug Bite: 20
+Bug Buzz: 10
+Bulk Up: 20
+Bulldoze: 20
+Bullet Punch: 30
+Bullet Seed: 30
+Burn Up: 5
+Buzzy Buzz: 15
+Calm Mind: 20
+Camouflage: 20
+Captivate: 20
+Catastropika: 1
+Celebrate: 40
+Charge: 20
+Charge Beam: 10
+Charm: 20
+Chatter: 20
+Chip Away: 20
+Circle Throw: 10
+Clamp: 15
+Clanging Scales: 5
+Clangorous Soulblaze: 1
+Clear Smog: 15
+Close Combat: 5
+Coil: 20
+Comet Punch: 15
+Confide: 20
+Confuse Ray: 10
+Confusion: 25
+Constrict: 35
+Continental Crush: 1
+Conversion: 30
+Conversion 2: 30
+Copycat: 20
+Core Enforcer: 10
+Corkscrew Crash: 1
+Cosmic Power: 20
+Cotton Guard: 10
+Cotton Spore: 40
+Counter: 20
+Covet: 25
+Crabhammer: 10
+Crafty Shield: 10
+Cross Chop: 5
+Cross Poison: 20
+Crunch: 15
+Crush Claw: 10
+Crush Grip: 5
+Curse: 10
+Cut: 30
+Dark Pulse: 15
+Dark Void: 10
+Darkest Lariat: 10
+Dazzling Gleam: 10
+Defend Order: 10
+Defense Curl: 40
+Defog: 15
+Destiny Bond: 5
+Detect: 5
+Devastating Drake: 1
+Diamond Storm: 5
+Dig: 10
+Disable: 20
+Disarming Voice: 15
+Discharge: 15
+Dive: 10
+Dizzy Punch: 10
+Doom Desire: 5
+Double Hit: 10
+Double Kick: 30
+Double Slap: 10
+Double Team: 15
+Double-Edge: 15
+Draco Blade: 5
+Draco Meteor: 5
+Dragon Ascent: 5
+Dragon Breath: 20
+Dragon Claw: 15
+Dragon Dance: 20
+Dragon Hammer: 15
+Dragon Pulse: 10
+Dragon Rage: 10
+Dragon Rush: 10
+Dragon Tail: 10
+Drain Punch: 10
+Draining Kiss: 10
+Dream Eater: 15
+Drill Peck: 20
+Drill Run: 10
+Dual Chop: 15
+Dynamic Punch: 5
+Earth Power: 10
+Earthquake: 10
+Echoed Voice: 15
+Eerie Fog: —
+Eerie Impulse: 15
+Egg Bomb: 10
+Electric Terrain: 10
+Electrify: 20
+Electro Ball: 10
+Electroweb: 15
+Embargo: 15
+Ember: 25
+Encore: 5
+Endeavor: 5
+Endure: 10
+Energy Ball: 10
+Entrainment: 15
+Eruption: 5
+Explosion: 5
+Extrasensory: 20
+Extreme Evoboost: 1
+Extreme Speed: 5
+Facade: 20
+Fairy Lock: 10
+Fairy Wind: 30
+Fake Out: 10
+Fake Tears: 20
+False Swipe: 40
+Feather Dance: 15
+Feeding Frenzy: 10
+Feint: 10
+Feint Attack: 20
+Fell Stinger: 25
+Fiery Dance: 10
+Final Gambit: 5
+Fire Blast: 5
+Fire Fang: 15
+Fire Lash: 15
+Fire Pledge: 10
+Fire Punch: 15
+Fire Spin: 15
+First Impression: 10
+Fissure: 5
+Flail: 15
+Flame Burst: 15
+Flame Charge: 20
+Flame Wheel: 25
+Flamethrower: 15
+Flare Blitz: 15
+Flash: 20
+Flash Cannon: 10
+Flatter: 15
+Fleur Cannon: 5
+Fling: 10
+Floaty Fall: 15
+Floral Healing: 10
+Flower Shield: 10
+Fly: 15
+Flying Press: 10
+Focus Blast: 5
+Focus Energy: 30
+Focus Punch: 20
+Follow Me: 20
+Force Palm: 10
+Foresight: 40
+Forest’s Curse: 20
+Foul Play: 15
+Freeze Shock: 5
+Freeze-Dry: 20
+Freezy Frost: 15
+Frenzy Plant: 5
+Frost Breath: 10
+Frustration: 20
+Fur Ball: 10
+Fury Attack: 20
+Fury Cutter: 20
+Fury Swipes: 15
+Fusion Bolt: 5
+Fusion Flare: 5
+Future Sight: 10
+Gastro Acid: 10
+Gear Grind: 15
+Gear Up: 20
+Genesis Supernova: 1
+Geomancy: 10
+Giga Drain: 10
+Giga Impact: 5
+Gigavolt Havoc: 1
+Glaciate: 10
+Glare: 30
+Glitzy Glow: 15
+Grass Knot: 20
+Grass Pledge: 10
+Grass Whistle: 15
+Grassy Glide: 20
+Grassy Terrain: 10
+Gravity: 5
+Growl: 40
+Growth: 20
+Grudge: 5
+Guard Split: 10
+Guard Swap: 10
+Guardian of Alola: 1
+Guillotine: 5
+Gunk Shot: 5
+Gust: 35
+Gyro Ball: 5
+Hail: 10
+Hammer Arm: 10
+Happy Hour: 30
+Harden: 30
+Haze: 30
+Head Charge: 15
+Head Smash: 5
+Headbutt: 15
+Heal Bell: 5
+Heal Block: 15
+Heal Order: 10
+Heal Pulse: 10
+Healing Wish: 10
+Heart Stamp: 25
+Heart Swap: 10
+Hearth Bloom: 10
+Heat Crash: 10
+Heat Wave: 10
+Heavy Slam: 10
+Helping Hand: 20
+Hex: 10
+Hidden Power: 15
+High Horsepower: 10
+High Jump Kick: 10
+Hold Back: 40
+Hold Hands: 40
+Hone Claws: 15
+Horn Attack: 25
+Horn Drill: 5
+Horn Leech: 10
+Howl: 40
+Hurricane: 10
+Hydro Cannon: 5
+Hydro Pump: 5
+Hydro Vortex: 1
+Hyper Beam: 5
+Hyper Fang: 15
+Hyper Voice: 10
+Hypercharged Rail Cannon: —
+Hyperspace Fury: 5
+Hyperspace Hole: 5
+Hypnosis: 20
+Ice Ball: 20
+Ice Beam: 10
+Ice Burn: 5
+Ice Fang: 15
+Ice Hammer: 10
+Ice Punch: 15
+Ice Shard: 30
+Icicle Crash: 10
+Icicle Spear: 30
+Icy Wind: 15
+Imprison: 10
+Incinerate: 15
+Inferno: 5
+Inferno Overdrive: 1
+Infestation: 20
+Ingrain: 20
+Instruct: 15
+Ion Deluge: 25
+Iron Defense: 15
+Iron Head: 15
+Iron Tail: 15
+Jaw Lock: 10
+Judgment: 10
+Jump Kick: 10
+Karate Chop: 25
+Kinesis: 15
+King’s Shield: 10
+Knock Off: 20
+Land’s Wrath: 10
+Laser Focus: 30
+Last Resort: 5
+Lava Plume: 15
+Leaf Blade: 15
+Leaf Storm: 5
+Leaf Tornado: 10
+Leafage: 40
+Leech Life: 10
+Leech Seed: 10
+Leer: 30
+Let's Snuggle Forever: —
+Let’s Snuggle Forever: 1
+Lick: 30
+Life Dew: 10
+Light of Ruin: 5
+Light Rending Finale: —
+Light Screen: 30
+Light That Burns the Sky: 1
+Liquidation: 10
+Lock-On: 5
+Lovely Kiss: 10
+Low Kick: 20
+Low Sweep: 20
+Lucky Chant: 30
+Lunar Dance: 10
+Lunge: 15
+Luster Purge: 5
+Mach Punch: 30
+Magic Coat: 15
+Magic Room: 10
+Magical Leaf: 20
+Magma Storm: 5
+Magnet Bomb: 20
+Magnet Rise: 10
+Magnetic Flux: 20
+Magnitude: 30
+Malicious Moonsault: 1
+Mat Block: 10
+Me First: 20
+Mean Look: 5
+Meditate: 40
+Mega Drain: 10
+Mega Kick: 5
+Mega Punch: 20
+Megahorn: 10
+Memento: 10
+Menacing Moonraze Maelstrom: 1
+Metal Burst: 10
+Metal Claw: 35
+Metal Sound: 40
+Meteor Beam: 10
+Meteor Crash: 10
+Meteor Mash: 10
+Metronome: 10
+Midnight Feeding Frenzy: —
+Mighty Strike: 10
+Milk Drink: 10
+Mimic: 10
+Mind Blown: 5
+Mind Reader: 5
+Minimize: 10
+Miracle Eye: 40
+Mirror Coat: 20
+Mirror Move: 20
+Mirror Shot: 10
+Mist: 30
+Mist Ball: 5
+Misty Terrain: 10
+Moonblast: 15
+Moongeist Beam: 5
+Moonlight: 5
+Morning Sun: 5
+Mud Bomb: 10
+Mud Shot: 15
+Mud Sport: 15
+Mud-Slap: 10
+Muddy Water: 10
+Multi-Attack: 10
+Mystical Fire: 10
+Nasty Plot: 20
+Natural Gift: 15
+Nature Power: 20
+Nature’s Madness: 10
+Needle Arm: 15
+Never-Ending Nightmare: 1
+Night Daze: 10
+Night Shade: 15
+Night Slash: 15
+Nightmare: 15
+Nihil Light: 1
+Noble Roar: 30
+Nuzzle: 20
+Oblivion Wing: 10
+Oceanic Legion Assault: —
+Oceanic Operetta: 1
+Octazooka: 10
+Odor Sleuth: 40
+Ominous Wind: 5
+Origin Pulse: 10
+Outrage: 10
+Overheat: 5
+Pain Split: 20
+Parabolic Charge: 20
+Parting Shot: 20
+Pay Day: 20
+Payback: 10
+Peck: 35
+Perish Song: 5
+Petal Blizzard: 15
+Petal Dance: 10
+Petal Slash: 10
+Phantom Force: 10
+Photon Geyser: 5
+Pika Papow: 20
+Pin Missile: 20
+Pitaya Lancer: 10
+Plasma Fists: 15
+Play Nice: 20
+Play Rough: 10
+Pluck: 20
+Poison Fang: 15
+Poison Gas: 40
+Poison Jab: 20
+Poison Powder: 35
+Poison Sting: 35
+Poison Tail: 25
+Pollen Puff: 15
+Pound: 35
+Powder: 20
+Powder Snow: 25
+Power Gem: 20
+Power Split: 10
+Power Swap: 10
+Power Trick: 10
+Power Trip: 10
+Power Whip: 10
+Power-Up Punch: 20
+Precipice Blades: 10
+Present: 15
+Prismatic Laser: 10
+Protect: 10
+Psybeam: 20
+Psych Up: 10
+Psychic: 10
+Psychic Fangs: 10
+Psychic Terrain: 10
+Psycho Boost: 5
+Psycho Cut: 20
+Psycho Shift: 10
+Psyshock: 10
+Psystrike: 10
+Psywave: 15
+Pulverizing Pancake: 1
+Punishment: 5
+Purify: 20
+Pursuit: 20
+Quash: 15
+Quick Attack: 30
+Quick Guard: 15
+Quiver Dance: 20
+Radiant Pollen Festival: —
+Rage: 20
+Rage Powder: 20
+Rain Dance: 5
+Rapid Spin: 40
+Razor Leaf: 25
+Razor Shell: 10
+Razor Wind: 10
+Recover: 10
+Recycle: 10
+Reflect: 20
+Reflect Type: 15
+Refresh: 20
+Relentless Pursuit: —
+Relic Song: 10
+Rest: 10
+Retaliate: 5
+Return: 20
+Revelation Dance: 15
+Revenge: 10
+Reversal: 15
+Rising Voltage: 20
+Roar: 20
+Roar of Time: 5
+Rock Blast: 10
+Rock Climb: 20
+Rock Polish: 20
+Rock Slide: 10
+Rock Smash: 15
+Rock Throw: 15
+Rock Tomb: 15
+Rock Wrecker: 5
+Role Play: 10
+Rolling Kick: 15
+Rollout: 20
+Roost: 10
+Rototiller: 10
+Round: 15
+Royal Stinger: 10
+Sacred Fire: 5
+Sacred Sword: 15
+Safeguard: 25
+Sand Attack: 15
+Sand Tomb: 15
+Sandstorm: 10
+Sappy Seed: 15
+Savage Spin-Out: 1
+Scald: 15
+Scale Shot: 20
+Scary Face: 10
+Scratch: 35
+Screech: 40
+Searing Shot: 5
+Searing Sunraze Smash: 1
+Secret Power: 20
+Secret Sword: 10
+Seed Bomb: 15
+Seed Flare: 5
+Seismic Toss: 20
+Self-Destruct: 5
+Shadow Ball: 15
+Shadow Bone: 10
+Shadow Claw: 15
+Shadow Force: 5
+Shadow Punch: 20
+Shadow Sneak: 30
+Sharpen: 30
+Shattered Psyche: 1
+Sheer Cold: 5
+Shell Smash: 15
+Shell Trap: 5
+Shift Gear: 10
+Shock Wave: 20
+Shore Up: 5
+Signal Beam: 15
+Silver Wind: 5
+Simple Beam: 15
+Sing: 15
+Sinister Arrow Raid: 1
+Sizzly Slide: 15
+Sketch: 1
+Skill Swap: 10
+Skull Bash: 10
+Sky Attack: 5
+Sky Drop: 10
+Sky Uppercut: 15
+Slack Off: 10
+Slam: 20
+Slash: 20
+Sleep Powder: 15
+Sleep Talk: 10
+Sludge: 20
+Sludge Bomb: 10
+Sludge Wave: 10
+Smack Down: 15
+Smart Strike: 10
+Smelling Salts: 10
+Smite: 10
+Smog: 20
+Smokescreen: 20
+Snarl: 15
+Snatch: 10
+Snore: 15
+Soak: 20
+Soft-Boiled: 10
+Solar Beam: 10
+Solar Blade: 10
+Solar Petal Execution: —
+Sonic Boom: 20
+Soul-Stealing 7-Star Strike: 1
+Spacial Rend: 5
+Spark: 20
+Sparkling Aria: 10
+Sparkly Swirl: 15
+Spectral Thief: 10
+Speed Swap: 10
+Spider Web: 10
+Spike Cannon: 15
+Spikes: 20
+Spiky Shield: 10
+Spirit Shackle: 10
+Spit Up: 10
+Spite: 10
+Splash: 40
+Splintered Stormshards: 1
+Splishy Splash: 15
+Spore: 15
+Spotlight: 15
+Stealth Rock: 20
+Steam Eruption: 5
+Steamroller: 20
+Steel Wing: 25
+Sticky Web: 20
+Stockpile: 20
+Stoked Sparksurfer: 1
+Stomp: 20
+Stomping Tantrum: 10
+Stone Edge: 5
+Stored Power: 10
+Storm Throw: 10
+Strength: 15
+Strength Sap: 10
+String Shot: 40
+Struggle: 1
+Struggle Bug: 20
+Stun Spore: 30
+Submission: 20
+Substitute: 10
+Subzero Slammer: 1
+Sucker Punch: 5
+Sunny Day: 5
+Sunsteel Strike: 5
+Super Fang: 10
+Superpower: 5
+Supersonic: 20
+Supersonic Skystrike: 1
+Surf: 15
+Swagger: 15
+Swallow: 10
+Sweet Kiss: 10
+Sweet Scent: 20
+Swift: 20
+Switcheroo: 10
+Swords Dance: 20
+Synchronoise: 10
+Synthesis: 5
+Tachyon Slicer: 10
+Tackle: 35
+Tail Glow: 20
+Tail Slap: 10
+Tail Whip: 30
+Tailwind: 15
+Take Down: 20
+Taunt: 20
+Tearful Look: 20
+Techno Blast: 5
+Tectonic Rage: 1
+Teeter Dance: 20
+Telekinesis: 15
+Teleport: 20
+Thief: 25
+Thousand Arrows: 10
+Thousand Waves: 10
+Thrash: 10
+Throat Chop: 15
+Thunder: 10
+Thunder Fang: 15
+Thunder Punch: 15
+Thunder Shock: 30
+Thunder Wave: 20
+Thunder-Spiked Pinball: —
+Thunderbolt: 15
+Tickle: 20
+Topsy-Turvy: 20
+Torment: 15
+Toxic: 10
+Toxic Needles: 20
+Toxic Queen's Decree: —
+Toxic Spikes: 20
+Toxic Terrain: —
+Toxic Thread: 20
+Transform: 10
+Transmute: 10
+Tri Attack: 10
+Trick: 10
+Trick Room: 5
+Trick-or-Treat: 20
+Triple Kick: 10
+Trop Kick: 15
+Trump Card: 5
+Twineedle: 20
+Twinkle Tackle: 1
+Twister: 20
+U-turn: 20
+Unending Swarm of Famine: —
+Uproar: 10
+V-create: 5
+Vacuum Wave: 30
+Veevee Volley: 20
+Venom Drench: 20
+Venoshock: 10
+Vine Whip: 25
+Vise Grip: 30
+Vital Throw: 10
+Volt Switch: 20
+Volt Tackle: 15
+Wake-Up Slap: 10
+Water Gun: 25
+Water Pledge: 10
+Water Pulse: 20
+Water Shuriken: 20
+Water Sport: 15
+Water Spout: 5
+Waterfall: 15
+Weather Ball: 10
+Whirlpool: 15
+Whirlwind: 20
+Wide Guard: 10
+Wild Charge: 15
+Will-O-Wisp: 15
+Wing Attack: 35
+Wish: 10
+Withdraw: 40
+Wonder Room: 10
+Wood Hammer: 15
+Work Up: 30
+Worry Seed: 10
+Wrap: 20
+Wring Out: 5
+X-Scissor: 15
+Yawn: 10
+Yggdrasil Force: 5
+Zap Cannon: 5
+Zen Headbutt: 15
+Zing Zap: 10
+Zippy Zap: 15
