@@ -1,7 +1,6 @@
 import { createCore, MVC_VERSION } from './core/state.js';
 import { createRepository } from './core/persistence.js';
 import { createMechanicalBundles } from './core/migration.js';
-import { createIntegrationTest } from './core/integration-test.js';
 import { accountAdapter } from './core/account.js';
 import { createMveConnection, formatMveStatus } from './core/mve-connection.js';
 import { createMechanicalResolver } from './core/mechanical-resolver.js';
@@ -50,7 +49,7 @@ async function mount() {
         parent.append(node);
         return node;
     };
-    add('h4', 'Mega-Verse Companion ' + MVC_VERSION + ' — Live MVE Integration (preview)');
+    add('h4', 'Mega-Verse Companion ' + MVC_VERSION + ' — Live MVE Integration (release candidate)');
     const status = add('p', 'Loading frozen references…');
     status.setAttribute('role', 'status');
     try {
@@ -403,87 +402,6 @@ async function mount() {
                 inspectOutput.textContent = JSON.stringify(result, null, 2);
             } catch (error) { inspectOutput.textContent = 'Reference lookup unavailable: ' + error.message; }
         };
-        // F development-only integration test. Never touches selected campaign slots.
-        add('h4','F — Isolated integration test');
-        add('p','Synthetic Vikavolt HP/PP update. Uses a separate AccountStorage test key; no campaign saves or MVE packs are modified.');
-        const lab=createIntegrationTest({account:context().accountStorage,locks:navigator.locks,core,snapshot,references,economy});
-        const labStatus=add('p','Checking test storage…');
-        labStatus.setAttribute('id','mvc-integration-status');labStatus.setAttribute('role','status');
-        Object.assign(labStatus.style,{whiteSpace:'pre-wrap',overflowWrap:'anywhere'});
-        const labControls={};
-        const stepMessages={
-            'not-started':'Ready. Start the isolated test using the exact default MVE snapshot.',
-            'running':'Incomplete isolated test. Inspect the failure and clean the test data before retrying.',
-            'awaiting-reload':'Migration committed in test storage. Export test save, fully close/reopen the host, then verify reload.',
-            'reloaded':'Historical binding and backup read back. Import the isolated test save (from this run or another F test run).',
-            'imported':'Independent file import verified. Recover the original test backup.',
-            'complete':'Integration scenario complete. Export the small report, then clean test data.',
-            'cleaned':'Test data removed; compact receipt retained. You can start another isolated test.'};
-        function displayLab(r,message=''){
-            const passed=Object.values(r.checks??{}).filter(Boolean).length;
-            labStatus.textContent=(message?message+'\n':'')+'Phase: '+r.phase+'\n'+stepMessages[r.phase]+'\n'+passed+' recorded checks passed; stored bytes: '+r.storedBytes;
-            if(r.observations?.after)labStatus.textContent+='\nTest HP: '+r.observations.before.currentHp+' → '+r.observations.after.currentHp+
-                ' (max '+r.observations.after.maxHp+'); PP: '+r.observations.before.pp+' → '+r.observations.after.pp;
-            if(r.observations?.recovered)labStatus.textContent+='\nRecovered test HP: '+r.observations.recovered.currentHp+'; PP: '+r.observations.recovered.pp;
-            labControls.start.disabled=!['not-started','cleaned'].includes(r.phase);
-            labControls.exportSave.disabled=!['awaiting-reload','reloaded','imported'].includes(r.phase);
-            labControls.verify.disabled=r.phase!=='awaiting-reload';
-            labControls.import.disabled=r.phase!=='reloaded';
-            labControls.recover.disabled=r.phase!=='imported';
-            labControls.report.disabled=r.phase==='not-started';
-            labControls.cleanup.disabled=['not-started','cleaned'].includes(r.phase);
-        }
-        function downloadJSON(data,name){
-            const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
-            const a=document.createElement('a');a.href=url;a.download=name;a.click();
-            setTimeout(()=>URL.revokeObjectURL(url),1000);
-        }
-        async function labAction(fn){
-            labStatus.textContent='Running isolated test operation…';
-            for(const b of Object.values(labControls))b.disabled=true;
-            try {const message=await fn();displayLab(await lab.status(),message??'');return message??'Integration test status updated.';}
-            catch(error){
-                try{displayLab(await lab.status(),'Test error: '+error.message);}
-                catch{labStatus.textContent='Test storage unavailable: '+error.message;for(const b of Object.values(labControls))b.disabled=true;}
-                throw error;
-            }
-        }
-        labControls.start=button('Start isolated integration test',()=>labAction(async()=>{
-            if(!connection.isCandidateCurrent()||connection.getStatus().binding!==core.snapshotHash)throw Error('Refresh MVE with the exact default database before starting.');
-            const candidate=connection.getCandidate(),epoch=refreshEpoch;
-            if(prompt('Run a synthetic test in separate storage? Test-only Vikavolt max HP 155 → 145, choose current HP 140; move PP 16 → 6 (new max 8). Two dummy timelines will be written, about 1–2 MB. No campaign save or MVE pack modified. Type RUN TEST.')!=='RUN TEST')return 'Test start canceled.';
-            await lab.start(candidate,'RUN TEST',()=>epoch===refreshEpoch&&connection.isCandidateCurrent()&&connection.getStatus().binding===core.snapshotHash);
-            return 'Isolated migration committed.';
-        }));
-        labControls.exportSave=button('Export isolated test save (JSON)',()=>labAction(async()=>{
-            downloadJSON(await lab.exportSave(),'mvc-integration-test-save.json');return 'Test-only export requested. Keep the file for the next step.';
-        }));
-        labControls.verify=button('Verify integration test after reload',()=>labAction(async()=>{
-            await lab.verifyReload();return 'Reload readback verified.';
-        }));
-        const labFile=add('input');labFile.type='file';labFile.accept='.json,application/json';labFile.hidden=true;
-        labControls.import=button('Import isolated test export (JSON)',()=>{
-            labFile.value='';labFile.click();return 'Choose the marked test-only export from an F test run.';
-        });
-        labFile.onchange=()=>action(()=>labAction(async()=>{
-            const chosen=labFile.files?.[0];if(!chosen)return 'Test import canceled.';
-            await lab.importTestExport(await chosen.text());return 'Isolated file import and independent copy verified.';
-        }));
-        labControls.recover=button('Recover isolated test backup',()=>labAction(async()=>{
-            if(prompt('Restore only the isolated test save to its original HP/PP and binding? Type RECOVER TEST.')!=='RECOVER TEST')return 'Test recovery canceled.';
-            await lab.recover('RECOVER TEST');return 'Original test state and binding restored.';
-        }));
-        labControls.report=button('Export integration test report (JSON)',()=>labAction(async()=>{
-            downloadJSON(JSON.stringify(await lab.status(),null,2),'mvc-integration-report.json');return 'Integration report export requested.';
-        }));
-        labControls.cleanup=button('Clean isolated integration test data',()=>labAction(async()=>{
-            if(prompt('Remove only synthetic integration test saves and archived fixture data? Type CLEAN TEST.')!=='CLEAN TEST')return 'Cleanup canceled.';
-            await lab.cleanup('CLEAN TEST');return 'Isolated test storage cleaned; campaign repository untouched.';
-        }));
-        async function initializeLab(){
-            try{displayLab(await lab.status());}
-            catch(error){labStatus.textContent='Integration test storage unavailable: '+error.message;for(const b of Object.values(labControls))b.disabled=true;}
-        }
         async function probe() {
             refreshEpoch++;clearMigration();
             reconnect.disabled = true;
@@ -510,7 +428,6 @@ async function mount() {
             return 'Use one device and tab at a time. Export backups before switching devices.';
         });
         await probe();
-        await initializeLab();
     } catch (error) {
         status.textContent = 'MVC unavailable. ' + error.message;
     }

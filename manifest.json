@@ -1,6 +1,6 @@
 {
-  "display_name": "Mega-Verse Companion (0.3.0-F Preview)",
-  "version": "0.3.0-F",
+  "display_name": "Mega-Verse Companion (0.3.0-rc.1)",
+  "version": "0.3.0-rc.1",
   "author": "Mega-Verse Project",
   "loading_order": 70,
   "js": "index.js",
