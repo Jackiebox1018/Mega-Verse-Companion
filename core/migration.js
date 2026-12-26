@@ -16,7 +16,7 @@ export const PREVIEW_SCHEMA='mvc.migration/1';
 // Historical snapshots are attached once per mechanical binding. The existing
 // approved references/economy stay fixed in E, and are verified by the binding.
 // Full content hashes, not provider labels, select a core.
-export function createMechanicalBundles({snapshot,references,economy,core}) {
+export function createMechanicalBundles({snapshot,references,economy,core,allowIntegrationFixture=false}) {
     const frozen=copySnapshotEnvelope(snapshot), refs=copy(references), econ=copy(economy);
     const pinnedBinding=core.snapshotHash,pinnedEconomyHash=core.economyHash;
     const baseline=Object.freeze({snapshot:frozen,core}); // private, never returned directly
@@ -42,7 +42,9 @@ export function createMechanicalBundles({snapshot,references,economy,core}) {
         }
     }
     async function materialize(snapshotInput,expected=null) {
-        const s=copySnapshotEnvelope(snapshotInput), binding=await fingerprint({snapshot:s,references:refs});
+        const s=copySnapshotEnvelope(snapshotInput);
+        if(Object.hasOwn(s,'integrationTest'))check(allowIntegrationFixture===true&&s.integrationTest?.schema==='mvc.integration-fixture/1'&&s.integrationTest?.scenario==='hp-pp-f','Integration fixture cannot enter a campaign save');
+        const binding=await fingerprint({snapshot:s,references:refs});
         check(expected===null||expected===binding,'Mechanical bundle fingerprint mismatch');
         if(binding===pinnedBinding)return baseline;
         if(cache.has(binding))return cache.get(binding);

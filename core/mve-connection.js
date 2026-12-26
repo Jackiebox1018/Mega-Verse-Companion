@@ -216,7 +216,7 @@ export function formatMveStatus(status) {
     if (status.binding) lines.push('Live candidate binding: ' + status.binding);
     lines.push('Default frozen binding: ' + status.pinned.binding,
         'Default frozen economy: ' + status.pinned.economyHash,
-        '0.3.0-E: refresh is read-only. No live data is applied to saves by refreshing; migration requires explicit approval.');
+        '0.3.0-F: refresh is read-only. No live data is applied to saves by refreshing; migration requires explicit approval.');
     if (status.checkedAt) lines.push('Last check: ' + status.checkedAt);
     return lines.join('\n');
 }
