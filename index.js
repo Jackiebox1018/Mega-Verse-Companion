@@ -460,7 +460,7 @@ function buildReferences(s, refs) {
 }
 
 // MVC-extension/core/state.js
-var MVC_VERSION = "0.4.0-e";
+var MVC_VERSION = "0.4.0-rc.1";
 var stats = ["hp", "atk", "def", "spa", "spd", "spe"];
 var check3 = (ok, msg) => {
   if (!ok) throw new Error(msg);
@@ -665,7 +665,7 @@ async function createCore(snapshot, refs = null, configuredEconomy = null) {
 }
 
 // src/projection.mjs
-var BUILD = "0.4.0-e";
+var BUILD = MVC_VERSION;
 var STAT_KEYS = ["hp", "atk", "def", "spa", "spd", "spe"];
 var clone2 = (v) => structuredClone(v);
 var equal = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -1845,13 +1845,13 @@ async function openTransport(report, signal) {
   if (!res.ok) throw Error("Local battle-worker.js unavailable (HTTP " + res.status + ")");
   const bytes = await res.arrayBuffer();
   d.bytes = bytes.byteLength;
-  d.expectedBytes = 6612112;
-  if (bytes.byteLength !== 6612112) throw Error("Worker size mismatch; reinstall all E files");
+  d.expectedBytes = 6612114;
+  if (bytes.byteLength !== 6612114) throw Error("Worker size mismatch; reinstall all RC1 files");
   if (globalThis.crypto?.subtle) {
     const hash2 = await crypto.subtle.digest("SHA-256", bytes);
     d.sha256 = Array.from(new Uint8Array(hash2), (b) => b.toString(16).padStart(2, "0")).join("");
-    d.integrity = d.sha256 === "3a99e98fab230441b1982af87a605bffa9f953e3a7cb3b5cd3bfe4ff33856c98" ? "verified" : "mismatch";
-    if (d.integrity !== "verified") throw Error("Worker SHA-256 mismatch; reinstall all E files");
+    d.integrity = d.sha256 === "86d2c31091208b46fa0837e940c212f3aee3cc3d5541f4fe6833996666ab0366" ? "verified" : "mismatch";
+    if (d.integrity !== "verified") throw Error("Worker SHA-256 mismatch; reinstall all RC1 files");
   } else d.integrity = "SHA-256 unavailable; direct local worker only";
   let w = null, blobURL = null, stopped = false, pending = null, rpcId = 0;
   function dispose() {
@@ -2025,7 +2025,7 @@ function mountCampaignBattle({ host, repo, storage, selected, refreshSelection, 
     });
     return b;
   };
-  add("h3", "MVC 0.4.0-E \u2014 Campaign integration test");
+  add("h3", "MVC 0.4.0-RC1 \u2014 Campaign integration test");
   add("p", "Uses the actual MVC save repository. Only the two newly created [E TEST] timelines are eligible for this test workflow; only the primary can battle. Existing campaigns cannot enter battle. Export campaign backups before testing; use one device/tab and this version only.");
   const status = add("p", "Reading repository\u2026");
   status.id = "mvc-e-status";
@@ -2040,11 +2040,14 @@ function mountCampaignBattle({ host, repo, storage, selected, refreshSelection, 
     transport?.dispose();
     transport = null;
   };
+  const incompatibleLease = () => !!info?.status.lease && info.status.lease.binding?.build !== BUILD;
+  const leaseMessage = () => incompatibleLease() ? "Interrupted battle belongs to another build. RC1 cannot resume it; finish or discard in the originating build, or explicitly discard only this disposable battle here." : "Interrupted battle lease found. Select the test save and resume.";
   const selectedTest = () => !!info?.main && selected()?.saveId === info.main.id;
   const requireSelected = () => need(selectedTest(), "Select the registered [E TEST] Battle campaign first");
   const ask = (message) => confirm(message);
   const seed = button("Prepare disposable campaign", controls, async () => {
     if (!ask("Create two NEW disposable timelines in the real MVC repository? No existing save or chat will be replaced.")) return;
+    report = { ...report, checks: [], view: null, loader: {}, receipt: null, cleanup: null };
     const s = await repo.prepareBattleSandbox("PREPARE DISPOSABLE CAMPAIGN");
     await refreshSelection(s.primary.saveId);
     await sync(false);
@@ -2053,7 +2056,7 @@ function mountCampaignBattle({ host, repo, storage, selected, refreshSelection, 
   });
   const selectTest = button("Select disposable battle save", controls, async () => {
     await refreshSelection(info.main.id);
-    status.textContent = info.status.lease ? "Test battle selected. Resume if the Worker was closed." : "Disposable battle save selected.";
+    status.textContent = info.status.lease ? incompatibleLease() ? leaseMessage() : "Test battle selected. Resume if the Worker was closed." : "Disposable battle save selected.";
   });
   async function connect() {
     status.textContent = "Loading verified local simulator\u2026";
@@ -2086,6 +2089,7 @@ function mountCampaignBattle({ host, repo, storage, selected, refreshSelection, 
     requireSelected();
     const l = info.status.lease;
     need(l && !transport && !view, "No interrupted test lease");
+    need(!incompatibleLease(), "Pinned battle build mismatch; no resume");
     if (!ask("Reconstruct the same battle from its durable journal? Previously authorized pending actions will be replayed, not replaced.")) return;
     currentBattle = l.battleId;
     await connect();
@@ -2106,6 +2110,7 @@ function mountCampaignBattle({ host, repo, storage, selected, refreshSelection, 
     dispose();
     await repo.discardBattle(l.battleId, "DISCARD DISPOSABLE BATTLE");
     view = null;
+    report.view = null;
     currentBattle = null;
     check6("explicit disposable discard");
     await sync(false);
@@ -2178,21 +2183,23 @@ function mountCampaignBattle({ host, repo, storage, selected, refreshSelection, 
   const clean = button("Clean disposable campaign", controls, async () => {
     if (!ask("Delete the two registered disposable test saves, their backups, receipts and associated chat mappings? Actual campaign saves are not removed.")) return;
     const selectedId = selected()?.saveId;
-    const ids = await repo.cleanBattleSandbox("CLEAN DISPOSABLE CAMPAIGN");
+    const cleanup = await repo.cleanBattleSandbox("CLEAN DISPOSABLE CAMPAIGN");
     view = null;
+    report.view = null;
     currentBattle = null;
     reloadVerified = false;
     committedHere = false;
-    await refreshSelection(ids.includes(selectedId) ? "" : selectedId);
+    await refreshSelection(cleanup.removedIds.includes(selectedId) ? "" : selectedId);
     await sync(false);
-    check6("only registered disposable data removed", ids);
+    report.cleanup = cleanup;
+    check6("only registered disposable data removed", cleanup);
     status.textContent = "PASS \u2014 disposable campaign cleaned. Existing campaign records retained.";
   });
   const exp = button("Export campaign test report (JSON)", controls, async () => {
     const blob = new Blob([JSON.stringify(report, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob), a = document.createElement("a");
     a.href = url;
-    a.download = "MVC-0.4.0-E-campaign-report.json";
+    a.download = "MVC-0.4.0-RC1-campaign-report.json";
     document.body.append(a);
     a.click();
     a.remove();
@@ -2230,7 +2237,7 @@ function mountCampaignBattle({ host, repo, storage, selected, refreshSelection, 
     seed.disabled = busy || !info || !!info.main || !!l;
     selectTest.disabled = busy || !info?.main || chosen;
     start.disabled = busy || !chosen || rev !== 0 || !!l;
-    resume.disabled = busy || !chosen || !l || !!transport || !!view;
+    resume.disabled = busy || !chosen || !l || incompatibleLease() || !!transport || !!view;
     stale.disabled = busy || !chosen || !transport || !lastCommand || view?.phase !== "awaiting-choice";
     discard.disabled = busy || !l;
     commit.disabled = busy || !chosen || view?.phase !== "terminal" || !l || l.battleId !== currentBattle;
@@ -2278,7 +2285,7 @@ function mountCampaignBattle({ host, repo, storage, selected, refreshSelection, 
       }
     } else if (report.save) {
       for (const [i, p] of report.save.party.entries()) add("p", "Committed slot " + (i + 1) + " \xB7 " + p.hp + "/" + p.maxHp + " HP \xB7 PP " + p.pp.join("/"), roster);
-      if (l) add("p", "Interrupted lease retained. Select the test save, then resume to verify the journal. No new choice or commit until reconstruction succeeds.", roster);
+      if (l) add("p", incompatibleLease() ? leaseMessage() : "Interrupted lease retained. Select the test save, then resume to verify the journal. No new choice or commit until reconstruction succeeds.", roster);
     }
     dump.textContent = JSON.stringify(report, null, 2);
   }
@@ -2315,14 +2322,14 @@ function mountCampaignBattle({ host, repo, storage, selected, refreshSelection, 
   });
   globalThis.addEventListener("pageshow", () => {
     void sync().then(() => {
-      if (info?.status.lease && !view) status.textContent = "Interrupted battle lease found. Select the test save and resume.";
+      if (info?.status.lease && !view) status.textContent = leaseMessage();
     }).catch(() => {
     });
   });
   async function initialize() {
     try {
       await sync(false);
-      status.textContent = info.status.lease ? "Interrupted battle lease found. Select the test save and resume." : info.receipt && info.main.revision === info.receipt.committedRevision ? "Committed result found. Verify after reload." : info.main?.revision === 2 ? "Recovered disposable save found. Export or clean." : info.main ? "Test saves ready. Select the disposable battle save." : "Ready. Prepare disposable campaign.";
+      status.textContent = info.status.lease ? leaseMessage() : info.receipt && info.main.revision === info.receipt.committedRevision ? "Committed result found. Verify after reload." : info.main?.revision === 2 ? "Recovered disposable save found. Export or clean." : info.main ? "Test saves ready. Select the disposable battle save." : "Ready. Prepare disposable campaign.";
     } catch (e) {
       status.textContent = "Unavailable \u2014 " + String(e?.message ?? e);
       report.error = String(e?.message ?? e);
@@ -2468,7 +2475,7 @@ function createRepository(core, storage, mechanics = null, battle = null) {
         check4(confirmation === "CLEAN DISPOSABLE CAMPAIGN", "Explicit disposable cleanup authorization required");
         const { raw, data } = await load2(), b = sandbox(data);
         check4(b && !data.battleLease, "No disposable campaign or active lease retained");
-        const ids = sandboxIds(data);
+        const ids = sandboxIds(data), unrelatedBefore = await unrelated(data, ids);
         for (const id2 of ids) delete data.slots[id2];
         for (const [chat, id2] of Object.entries(data.chats)) if (ids.includes(id2)) delete data.chats[chat];
         if (data.battleReceipts) {
@@ -2477,7 +2484,10 @@ function createRepository(core, storage, mechanics = null, battle = null) {
         }
         delete data.battleSandbox;
         await commit(raw, data);
-        return clone3(ids);
+        const observed = await load2();
+        const unrelatedAfter = await unrelated(observed.data, []);
+        check4(await same2(observed.data, data) && unrelatedBefore === unrelatedAfter, "Cleanup readback not confirmed; inspect repository before retrying");
+        return clone3({ removedIds: ids, otherCampaignSlotsAndChatsUnchanged: true, originalUnrelatedUnchanged: unrelatedAfter === b.unrelatedHash, unrelatedBefore, unrelatedAfter, repositoryReadbackVerified: true });
       });
     },
     async acquireBattle(id2, expectedRevision, expectedHash, confirmation) {
@@ -2527,6 +2537,7 @@ function createRepository(core, storage, mechanics = null, battle = null) {
         check4(confirmation === "RESUME DISPOSABLE BATTLE" && typeof call === "function", "Explicit resume authorization required");
         localBattle = null;
         const { raw, data } = await load2(), { l, s } = await validateLease(data, id2);
+        check4(l.binding.build === MVC_VERSION, "Pinned battle runtime/source mismatch: lease belongs to another build");
         const prepared = await battle.prepare(s.current, await coreFor(data, s.current), id2);
         check4(await same2(prepared.lease.binding, l.binding) && prepared.lease.rosterHash === l.rosterHash && await same2(prepared.lease.runtime, l.runtime), "Pinned battle runtime/source mismatch");
         check4(Number.isInteger(l.sequence) && l.sequence >= 0 && l.sequence <= 101 && Array.isArray(l.journal) && l.journal.length === Math.max(0, l.sequence - 1), "Invalid replay journal");
@@ -4116,7 +4127,7 @@ async function mount() {
     parent.append(node);
     return node;
   };
-  add("h4", "Mega-Verse Companion " + MVC_VERSION + " \u2014 Controlled Battle Integration");
+  add("h4", "Mega-Verse Companion " + MVC_VERSION + " \u2014 Release Candidate");
   const status = add("p", "Loading frozen references\u2026");
   status.setAttribute("role", "status");
   try {
@@ -4160,7 +4171,7 @@ async function mount() {
     const core = await createCore(snapshot, references, economy);
     const bundleManager = createMechanicalBundles({ snapshot, references, economy, core });
     const storage = accountAdapter(context().accountStorage, navigator.locks);
-    const repo = createRepository(core, storage, bundleManager, battlePolicy("3a99e98fab230441b1982af87a605bffa9f953e3a7cb3b5cd3bfe4ff33856c98"));
+    const repo = createRepository(core, storage, bundleManager, battlePolicy("86d2c31091208b46fa0837e940c212f3aee3cc3d5541f4fe6833996666ab0366"));
     let battleUI = null;
     const select = add("select");
     select.setAttribute("aria-label", "MVC save");

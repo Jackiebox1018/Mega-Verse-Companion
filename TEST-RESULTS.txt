@@ -1,12 +1,11 @@
-MVC 0.4.0-E — Automated verification (December 26, 2026)
-PASS 7/7 Foundation checks (existing snapshot, mechanical fingerprints, Offense Rule and isolation).
-PASS 129/129 inherited state and panel regression checks on E core and compiled unified panel (legacy test harness adapted only for E version assertion and new listener registration). Total legacy: 136/136.
-PASS 4/4 B.1 engine test groups, rerun on previous frozen B.1 sources.
-PASS 20/20 D transaction/controller/simulated host groups, rerun on unchanged D build.
-PASS 21/21 E test groups, including 9 controller parity groups (original view fields), 1 time-separated same-engine serialized state digest repeatability test, 10 campaign integration/replay/transaction groups, 1 actual compiled main panel + Worker bundle in a separate Node thread and simulated host. Some groups overlap previous stages; do not sum as unique checks.
-- Real repository schema/key, new marked saves, exact source binding, protected old 0.2 save + chat + prior D key; actual compiled panel test byte-for-byte original repository after targeted cleanup.
-- Exact guided terminal result (0/120, 10/120 HP; Scratch 27/26 PP); commit rev 1, backup 1, recovery rev 2, backups 2, independent rev 0.
-- Deterministic reconstruction before initial state, across forced switch, terminal before commit, pending intent before send and after execution before acknowledgement. Pinned engine digest includes normalized full serialized internal state, matched at each acknowledged step. No opaque engine state persisted. Mismatch, forged digest, stale commands, wrong runtime, failed writes, ambiguous commit, wrong save and unauthorized operations fail closed.
-- Checked actual E compiled Worker asset hash, same-host simulated storage, trust gate and MVE refresh. Cross-engine internal serialized hashes are implementation-specific; gameplay parity still matches all original projected fields for victory/defeat.
-- Actual Chromium cannot launch here (wrapper executable exists but target binary absent). No true browser-host, iOS E or Windows E pass claimed. Creator's previous D iOS screenshots confirm D commit/reload/recovery/discard; no raw report supplied in that turn. E live test pending.
-- No actual campaign save or installed MVE changed in this development environment.
+MVC 0.4.0-RC1 — Release candidate verification (December 26, 2026)
+PASS 7/7 foundation checks (snapshot, Vikavolt, Decidueye, Offense Rule, missing species, incompatible baseline, isolation).
+PASS 129/129 inherited state and panel regression groups on RC1 core and compiled unified panel.
+PASS 24/24 current RC1 battle/controller/campaign groups (includes inherited E groups and three additional upgrade/cleanup groups; actual compiled panel exercised in Node with separate Worker thread).
+Current RC1: 160 passing checks/test groups (7 foundation + 129 legacy + 24 RC1).
+PASS 4/4 frozen B.1 and 20/20 frozen D test groups rerun without modifying their sources or builds. These historical regression groups overlap and are not counted in 160.
+- Core/version/Worker handshake align at 0.4.0-rc.1. New bundle SHA pinned in the main script. Fixture and capability manifest, mechanical data files and pinned engine dependencies unchanged vs E.
+- Actual frozen E-generated synthetic repositories tested: old committed/recovered data and receipts readable without writes, prior-build active lease blocked before dispatch, explicit test-only discard and exact cleanup restore original repository. Actual compiled panel tested for cross-build guard.
+- Cleanup returns exact durable repository readback, before/after unrelated digest equality, and original baseline comparison; preserves legitimate independent edits. Fixture tests demonstrate primary commit rev1/backup1 and recovery rev2/backup2, no independent change; original legacy repository and separate D sentinel preserved byte-for-byte after cleanup.
+- Pending intent crash, stale requests, duplicate commits, failed storage operations, tampered hashes and replay mismatch still fail closed. No new battle mechanics or real campaign eligibility.
+- Creator's E iOS evidence: reconstruction, commit, reload, duplicate rejection and recovery passed; actual cleanup not evidenced before export. RC1 live iOS/Windows acceptance pending. Chromium runtime unavailable (wrapper target absent); Node simulated host is not a real browser test. Exact historical Windows-installed Showdown version and cross-device atomicity unverified. Private candidate only.

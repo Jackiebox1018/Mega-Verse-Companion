@@ -72,10 +72,13 @@ export function createRepository(core,storage,mechanics=null,battle=null){
  async cleanBattleSandbox(confirmation){return locked(async()=>{
   check(confirmation==='CLEAN DISPOSABLE CAMPAIGN','Explicit disposable cleanup authorization required');
   const {raw,data}=await load(),b=sandbox(data);check(b&&!data.battleLease,'No disposable campaign or active lease retained');
-  const ids=sandboxIds(data);for(const id of ids)delete data.slots[id];
+  const ids=sandboxIds(data),unrelatedBefore=await unrelated(data,ids);for(const id of ids)delete data.slots[id];
   for(const [chat,id] of Object.entries(data.chats))if(ids.includes(id))delete data.chats[chat];
   if(data.battleReceipts){data.battleReceipts=data.battleReceipts.filter(r=>!ids.includes(r.saveId));if(!data.battleReceipts.length)delete data.battleReceipts}
-  delete data.battleSandbox;await commit(raw,data);return clone(ids);
+  delete data.battleSandbox;await commit(raw,data);
+  const observed=await load();const unrelatedAfter=await unrelated(observed.data,[]);
+  check(await same(observed.data,data)&&unrelatedBefore===unrelatedAfter,'Cleanup readback not confirmed; inspect repository before retrying');
+  return clone({removedIds:ids,otherCampaignSlotsAndChatsUnchanged:true,originalUnrelatedUnchanged:unrelatedAfter===b.unrelatedHash,unrelatedBefore,unrelatedAfter,repositoryReadbackVerified:true});
  })},
  async acquireBattle(id,expectedRevision,expectedHash,confirmation){return locked(async()=>{
   check(confirmation==='START DISPOSABLE BATTLE','Explicit battle authorization required');
@@ -105,6 +108,7 @@ export function createRepository(core,storage,mechanics=null,battle=null){
   check(confirmation==='RESUME DISPOSABLE BATTLE'&&typeof call==='function','Explicit resume authorization required');
   localBattle=null;
   const {raw,data}=await load(),{l,s}=await validateLease(data,id);
+  check(l.binding.build===MVC_VERSION,'Pinned battle runtime/source mismatch: lease belongs to another build');
   const prepared=await battle.prepare(s.current,await coreFor(data,s.current),id);
   check(await same(prepared.lease.binding,l.binding)&&prepared.lease.rosterHash===l.rosterHash&&await same(prepared.lease.runtime,l.runtime),'Pinned battle runtime/source mismatch');
   check(Number.isInteger(l.sequence)&&l.sequence>=0&&l.sequence<=101&&Array.isArray(l.journal)&&l.journal.length===Math.max(0,l.sequence-1),'Invalid replay journal');
