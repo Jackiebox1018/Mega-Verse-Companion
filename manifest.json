@@ -1,8 +1,8 @@
 {
-  "display_name": "Mega-Verse Companion (0.3.0-rc.1)",
-  "version": "0.3.0-rc.1",
+  "display_name": "Mega-Verse Companion — Battle Lab 0.4.0-B",
+  "version": "0.4.0-b",
   "author": "Mega-Verse Project",
-  "loading_order": 70,
+  "loading_order": 71,
   "js": "index.js",
   "requires": [],
   "auto_update": false

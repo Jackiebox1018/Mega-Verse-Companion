@@ -1,437 +1,98 @@
-import { createCore, MVC_VERSION } from './core/state.js';
-import { createRepository } from './core/persistence.js';
-import { createMechanicalBundles } from './core/migration.js';
-import { accountAdapter } from './core/account.js';
-import { createMveConnection, formatMveStatus } from './core/mve-connection.js';
-import { createMechanicalResolver } from './core/mechanical-resolver.js';
-import { createCandidateDiagnostics, connectionDiagnostic, inspectSaveBinding, formatDiagnosticSummary } from './core/mechanical-diagnostics.js';
+import reference from './dist/reference.js';
+import fixture from './dist/fixture.js';
 
-const context = () => globalThis.SillyTavern.getContext();
-
-async function load(name, json = true) {
-    const response = await fetch(new URL('./data/' + name, import.meta.url));
-    if (!response.ok) throw Error('Missing ' + name);
-    return json ? response.json() : response.text();
+const workerURL=new URL('./dist/battle-worker.js',import.meta.url);
+const schema='mvc.lab.report/1';
+const keys=['hp','atk','def','spa','spd','spe'];
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const check=(ok,message)=>{if(!ok)throw Error(message)};
+let current=null,worker=null,cancelPending=null,generation=0;
+function runWorker(kind){
+ return new Promise((resolve,reject)=>{
+  let w,timer,started=performance.now();
+  const finish=(error,result)=>{
+   clearTimeout(timer);
+   if(w)w.terminate();
+   if(worker===w){worker=null;cancelPending=null;}
+   error?reject(error):resolve({...result,wallMs:Math.round(performance.now()-started)});
+  };
+  try{
+   w=new Worker(workerURL,{name:'mvc-battle-lab-'+kind});worker=w;
+   cancelPending=()=>finish(Error('Test cancelled; no campaign state changed.'));
+   timer=setTimeout(()=>finish(Error('Worker timed out: '+kind)),45000);
+   w.onmessage=({data})=>{
+    if(data?.schema!=='mvc.lab.result/1'||data.id!==1)return finish(Error('Invalid worker response'));
+    if(kind==='invalid')return data.ok===false&&data.error==='Invalid isolated lab request'?finish(null,data):finish(Error('Malformed request accepted'));
+    if(data.ok!==true||data.kind!==kind)return finish(Error(data.error??'Worker response mismatch'));
+    finish(null,data);
+   };
+   w.onerror=e=>finish(Error(e.message||'Worker could not load or execute.'));
+   w.onmessageerror=()=>finish(Error('Worker data could not be decoded.'));
+   w.postMessage({schema:'mvc.lab.request/1',id:1,case:kind,...(kind==='invalid'?{command:'arbitrary input'}:{})});
+  }catch(e){finish(e);}
+ });
 }
-
-function chatId() {
-    const ctx = context();
-    const id = ctx.chatId ?? ctx.getCurrentChatId?.();
-    if (!id) throw Error('Open a chat first.');
-    return String(id);
+function mount(host){
+ if(document.getElementById('mvc-battle-lab-b'))return;
+ const panel=document.createElement('section');panel.id='mvc-battle-lab-b';panel.style.cssText='border:1px solid currentColor;border-radius:8px;padding:12px;margin:10px 0;overflow-wrap:anywhere';
+ host.append(panel);
+ const add=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;panel.append(n);return n;};
+ add('h3','MVC 0.4.0-B — Isolated battle lab');
+ add('p','Runs a local Gen VII simulator in a separate Worker. No campaign save, MVE pack, inventory or chat is read or modified. No network simulator or PC required.');
+ add('p','Browser candidate: @pkmn/sim 0.11.3 · Reference: Pokémon Showdown 0.11.11');
+ const status=add('p','Ready. Run the isolated simulator test.');status.setAttribute('role','status');status.id='mvc-lab-status';
+ const buttons=document.createElement('div');buttons.style.cssText='display:flex;flex-wrap:wrap;gap:8px';panel.append(buttons);
+ const button=(label)=>{const b=document.createElement('button');b.type='button';b.className='menu_button';b.textContent=label;buttons.append(b);return b;};
+ const run=button('Run isolated simulator test'),cancel=button('Cancel test'),exportBtn=button('Export battle lab report (JSON)');
+ cancel.disabled=true;exportBtn.disabled=true;
+ const details=add('details','');const summary=document.createElement('summary');summary.textContent='Test details';details.append(summary);
+ const result=document.createElement('pre');result.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:42vh;overflow:auto';details.append(result);
+ let running=false;
+ function render(){if(!current)return;status.textContent=current.status==='pass'?'PASS — '+current.checks.length+' checks. Campaign state untouched.':current.status==='running'?'Running: '+current.step:current.status.toUpperCase()+' — '+current.error;result.textContent=JSON.stringify(current,null,2);exportBtn.disabled=current.status==='running';}
+ const stop=()=>{if(!running)return;generation++;cancelPending?.();running=false;current.status='cancelled';current.error='Cancelled or page closed. No campaign state changed.';run.disabled=false;cancel.disabled=true;render();};
+ cancel.addEventListener('click',stop);globalThis.addEventListener('pagehide',stop);
+ exportBtn.addEventListener('click',()=>{
+  if(!current||running)return;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(current,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='MVC-0.4.0-B-battle-lab-report.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ });
+ run.addEventListener('click',async()=>{
+  if(running)return;
+  running=true;const token=++generation;
+  run.disabled=true;cancel.disabled=false;exportBtn.disabled=true;
+  current={schema,status:'running',step:'initializing',checkedAt:new Date().toISOString(),baseline:7,engine:'@pkmn/sim@0.11.3',reference:reference.engine,fixtureBinding:fixture.binding,host:navigator.userAgent,visibilityAtStart:document.visibilityState,checks:[],cases:{}};
+  const started=performance.now();
+  const addCheck=(label,ok)=>{check(ok,label+' failed');current.checks.push(label);};
+  async function step(kind){
+   current.step=kind;render();const r=await runWorker(kind);if(token!==generation)throw Error('Cancelled');
+   current.cases[kind]=r;return r.result;
+  }
+  try{
+   addCheck('Fresh worker; malformed messages rejected',await step('invalid')===undefined);
+   const p=await step('parity');
+   addCheck('Gen VII seeded trace equals pinned upstream reference',same(p,reference.result));
+   addCheck('Preexisting HP, PP, PP Ups and burn retained',p.initial.p1.hp===fixture.plain[0].stats.hp-fixture.plain[0].damage&&p.initial.p2.status==='brn'&&p.initial.p1.moves[0].ppUps===0&&p.initial.p2.moves[0].ppUps===3);
+   addCheck('Invalid simulator choice rejected without state change',p.invalidChoiceRejected);
+   addCheck('Terminal winner, exact HP and PP, burn residual available',p.terminal.ended&&p.terminalProtocol&&p.burnResidual);
+   const stock=await step('stats-vanilla');
+   addCheck('Unmodified six base stats',same(Object.values(stock.base),[77,70,90,145,75,43]));
+   const mve=await step('stats-mve');
+   addCheck('Approved Vikavolt six-stat override',same(Object.values(mve.base),fixture.vikavolt.base)&&same(mve.stats,fixture.vikavolt.stats));
+   const variant=await step('stats-variant');
+   addCheck('Independent synthetic alternate binding',variant.stats.hp===mve.stats.hp+1&&variant.stats.spa===mve.stats.spa+2);
+   const custom=await step('registration');
+   addCheck('Synthetic ability hook and move execution',custom.hookHits>0&&custom.move.id==='mvclabpulse'&&custom.targetHpAfter<custom.targetHpBefore);
+   current.step='fresh stock after custom';render();
+   const fresh=await runWorker('stats-vanilla');if(token!==generation)return;current.cases['fresh-stock']=fresh;
+   addCheck('No Dex leakage after modified worker termination',same(fresh.result,stock));
+   delete current.step;current.status='pass';
+  }catch(e){if(token!==generation)return;current.status='fail';current.error=String(e?.message??e);}
+  finally{if(token===generation){current.elapsedMs=Math.round(performance.now()-started);current.visibilityAtEnd=document.visibilityState;running=false;run.disabled=false;cancel.disabled=true;render();}}
+ });
 }
-
-function testPokemon(snapshot, originalTrainer) {
-    const ability = name => {
-        const match = snapshot.abilities.find(a => a.name === name && !/^(retired|unresolved):/.test(a.id));
-        if (!match) throw Error('Unresolved ability ' + name);
-        return match.id;
-    };
-    const values = n => Object.fromEntries(['hp', 'atk', 'def', 'spa', 'spd', 'spe'].map(k => [k, n]));
-    return {
-        speciesRef: 'form:reduxpetreon', formRef: 'form:reduxpetreon', nickname: 'Petreon',
-        level: 50, experience: 125000, gender: 'male', shiny: false, natureId: 'Hardy',
-        ivs: values(31), evs: values(0), friendship: 70, mainAbilityId: ability('Sturdy'),
-        passiveAbilityId: ability('Dry Skin'), moves: [{ moveId: 'pokemon:71', pp: 24, ppUps: 3 }],
-        originalTrainer, ballId: 'item:poke-ball', acquisition: { method: 'development' }, flags: {},
-    };
+function boot(){
+ const host=document.getElementById('extensions_settings2')??document.getElementById('extensions_settings');
+ if(host)mount(host);
+ else setTimeout(boot,300);
 }
-
-async function mount() {
-    const host = document.querySelector('#extensions_settings2') || document.querySelector('#extensions_settings');
-    if (!host || document.getElementById('mvc-live')) return;
-    const panel = document.createElement('section');
-    panel.id = 'mvc-live';
-    host.append(panel);
-    const add = (tag, text = '', parent = panel) => {
-        const node = document.createElement(tag);
-        node.textContent = text;
-        parent.append(node);
-        return node;
-    };
-    add('h4', 'Mega-Verse Companion ' + MVC_VERSION + ' — Live MVE Integration (release candidate)');
-    const status = add('p', 'Loading frozen references…');
-    status.setAttribute('role', 'status');
-    try {
-        const [snapshot, growth, items, pp, economy] = await Promise.all([
-            load('mobile-snapshot.json'), load('ubs-ufm-growth-curves.json'),
-            load('ubs_ufm_items.json'), load('all_moves_pp.txt', false), load('economy.json'),
-        ]);
-        const references = { growth, items, pp };
-        const core = await createCore(snapshot, references, economy);
-        const bundleManager=createMechanicalBundles({snapshot,references,economy,core});
-        const repo = createRepository(core, accountAdapter(context().accountStorage, navigator.locks),bundleManager);
-        const select = add('select');
-        select.setAttribute('aria-label', 'MVC save');
-        select.style.maxWidth = '100%';
-        const readout = document.createElement('pre');
-        Object.assign(readout.style, { whiteSpace: 'pre-wrap', maxHeight: '300px', overflow: 'auto' });
-        let busy = false;
-        let developmentId = null;
-        let displayed = null;
-        let migrationPreview=null, refreshEpoch=0;
-        let clearMigration=()=>{migrationPreview=null;repo.cancelMigration();};
-        let selectedBindingStatus=null;
-
-        function selected() {
-            if (!select.value || select.value !== displayed?.saveId) throw Error('Select a save first.');
-            return displayed;
-        }
-        function setDevelopment(id = null) {
-            developmentId = id;
-            toggle.textContent = id ? 'Disable development mode' : 'Enable development mode';
-            grants.hidden = !id;
-        }
-        async function refresh(id = select.value) {
-            clearMigration();
-            displayed = null;
-            readout.textContent = 'No save selected';
-            if(selectedBindingStatus)selectedBindingStatus.textContent='No save selected.';
-            const list = await repo.list();
-            select.replaceChildren(new Option('Select a save', ''));
-            for (const s of list) select.add(new Option(s.name + ' — rev ' + s.revision, s.id));
-            select.value = list.some(s => s.id === id) ? id : '';
-            if (select.value !== developmentId) setDevelopment();
-            if (select.value) {
-                displayed = await repo.read(select.value);
-                readout.textContent = JSON.stringify(displayed, null, 2);
-                if(selectedBindingStatus)selectedBindingStatus.textContent='Selected save binding: '+(displayed.mechanics.snapshotHash===core.snapshotHash?'default frozen':'historical')+'\n'+displayed.mechanics.snapshotHash;
-            }
-        }
-        async function action(fn) {
-            if (busy) return;
-            busy = select.disabled = true;
-            try {
-                status.textContent = await fn() || 'Ready.';
-            } catch (error) {
-                status.textContent = error.message;
-            } finally {
-                busy = select.disabled = false;
-            }
-        }
-        function button(label, fn, parent = panel) {
-            const b = add('button', label, parent);
-            b.type = 'button';
-            b.className = 'menu_button';
-            b.onclick = () => action(fn);
-            return b;
-        }
-        const saved = 'Updated in local AccountStorage. Export a JSON backup for transfer.';
-        async function run(type, extra = {}) {
-            const { saveId, revision } = selected();
-            const development = type.startsWith('dev.') && developmentId === saveId;
-            await repo.execute(saveId, { type, saveId, expectedRevision: revision, ...extra },
-                { development, inventoryEnabled: true });
-            await refresh(saveId);
-            return saved;
-        }
-        select.onchange = () => action(async () => {
-            setDevelopment();
-            await refresh();
-        });
-        button('Refresh', () => refresh());
-        button('Create save', async () => {
-            const name = prompt('Trainer name', 'Victor');
-            if (!name) return 'Creation canceled.';
-            const s = await repo.create(name);
-            await refresh(s.saveId);
-            return 'Setup started. A party member is required to finish setup.';
-        });
-        button('Rename save', async () => {
-            const id = selected().saveId;
-            const name = prompt('Save name');
-            if (!name) return 'Rename canceled.';
-            await repo.rename(id, name);
-            await refresh(id);
-            return saved;
-        });
-        button('Branch save', async () => {
-            const id = selected().saveId;
-            const name = prompt('Branch name');
-            if (!name) return 'Branch canceled.';
-            const branch = await repo.branch(id, name);
-            await refresh(branch.saveId);
-            return 'New timeline created. Chat associations remain unchanged.';
-        });
-        button('Finish setup', () => run('setup.finish'));
-        button('Associate current chat', async () => {
-            await repo.associate(chatId(), selected().saveId);
-            return 'Current chat associated with the selected save.';
-        });
-        button('Load current chat save', async () => {
-            const id = await repo.selected(chatId());
-            await refresh(id ?? '');
-            return id ? 'Associated save loaded.' : 'No save associated with this chat.';
-        });
-        button('Export save', async () => {
-            const data = await repo.export(selected().saveId);
-            const url = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'mvc-save.json';
-            a.click();
-            setTimeout(() => URL.revokeObjectURL(url), 1000);
-            return 'Export requested. Check your downloads.';
-        });
-        // Keep the picker directly in the click handler for mobile browsers.
-        const file = add('input');
-        file.type = 'file';
-        file.accept = '.json,application/json';
-        file.hidden = true;
-        let copyMode = false;
-        function pick(copy) {
-            copyMode = copy;
-            file.value = '';
-            file.click();
-            return 'Choose an MVC save export.';
-        }
-        button('Import save (JSON)', () => pick(false));
-        button('Import as new timeline', () => pick(true));
-        file.onchange = () => action(async () => {
-            const chosen = file.files?.[0];
-            if (!chosen) return 'Import canceled.';
-            const name = prompt('Imported save label', copyMode ? 'Imported Alternate' : 'Imported');
-            if (!name) return 'Import canceled.';
-            const content = await chosen.text();
-            const s = copyMode ? await repo.importCopy(content, name) : await repo.import(content, name);
-            await refresh(s.saveId);
-            return 'Save imported into local AccountStorage.';
-        });
-        button('Recover latest backup', async () => {
-            const s = selected();
-            if (!confirm('Restore the previous gameplay revision and its mechanical binding?')) return 'Recovery canceled.';
-            await repo.recover(s.saveId, 0, s.revision);
-            await refresh(s.saveId);
-            return saved;
-        });
-        button('Delete selected save', async () => {
-            const s = selected();
-            const label = select.selectedOptions[0].textContent;
-            if (prompt('Permanently delete ' + label + ' and its backups? Type DELETE to confirm.') !== 'DELETE')
-                return 'Deletion canceled.';
-            await repo.remove(s.saveId, s.revision, s.saveId);
-            await refresh('');
-            return 'Selected save deleted.';
-        });
-        const toggle = button('Enable development mode', () => {
-            if (developmentId) {
-                setDevelopment();
-                return 'Development mode disabled.';
-            }
-            const id = selected().saveId;
-            if (!confirm('Enable test grants for this save? Grants change the save. Use a disposable timeline.'))
-                return 'Development mode remains off.';
-            setDevelopment(id);
-            return 'Development mode enabled for this save until you switch saves or reload.';
-        });
-        const grants = add('div');
-        grants.hidden = true;
-        button('Grant test Pokémon (Petreon)', () => run('dev.acquirePokemon',
-            { pokemon: testPokemon(snapshot, selected().trainer.name) }), grants);
-        button('Grant ₽1000 (test)', () => run('dev.grantCurrency', { currency: 'money', quantity: 1000 }), grants);
-        button('Grant 5 Potions (test)', () => run('dev.grantItem', { itemId: 'potion', quantity: 5 }), grants);
-        panel.append(readout);
-        // The gameplay core and repository above remain pinned to the frozen
-        // references. Discovery never calls repository operations or replaces them.
-        const connection = createMveConnection({
-            references, pinnedBinding: core.snapshotHash, pinnedEconomyHash: core.economyHash,
-            diagnoseCandidate: createCandidateDiagnostics({pinnedSnapshot:snapshot,references,economy,
-                pinnedBinding:core.snapshotHash,pinnedEconomyHash:core.economyHash}),
-            diagnoseFailure: connectionDiagnostic,
-        });
-        add('h4', 'MVE connection (read-only)');
-        const connectionStatus = add('p', formatMveStatus(connection.getStatus()));
-        connectionStatus.setAttribute('role', 'status');
-        connectionStatus.setAttribute('id', 'mvc-mve-connection-status');
-        Object.assign(connectionStatus.style, { whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' });
-        const reconnect = add('button', 'Refresh MVE connection');
-        reconnect.type = 'button';
-        reconnect.className = 'menu_button';
-        add('h4', 'Mechanical database diagnostics');
-        const diagnosticSummary = add('p', 'Not checked yet.');
-        diagnosticSummary.setAttribute('id', 'mvc-diagnostic-summary');
-        diagnosticSummary.setAttribute('role', 'status');
-        Object.assign(diagnosticSummary.style,{whiteSpace:'pre-wrap',overflowWrap:'anywhere'});
-        const diagnosticDetails = add('button', 'Inspect database diagnostics');
-        diagnosticDetails.type='button'; diagnosticDetails.className='menu_button';
-        const diagnosticExport = add('button', 'Export diagnostic report (JSON)');
-        diagnosticExport.type='button'; diagnosticExport.className='menu_button';
-        const diagnosticOutput = add('pre', '');
-        diagnosticOutput.hidden=true;
-        diagnosticOutput.setAttribute('id','mvc-diagnostic-output');
-        Object.assign(diagnosticOutput.style,{whiteSpace:'pre-wrap',overflowWrap:'anywhere',maxHeight:'480px',overflow:'auto'});
-        function diagnosticView() {
-            const report=connection.getDiagnostics();
-            if(!report)throw Error('Run an MVE connection check first.');
-            if(report.admission==='inspectable'&&!connection.isCandidateCurrent())
-                throw Error('Provider changed. Refresh before inspecting or exporting diagnostics.');
-            // No save contents or IDs in the export; only a current binding assessment.
-            return {...report,checkedAt:connection.getStatus().checkedAt,
-                selectedSaveBinding:displayed&&displayed.mechanics.snapshotHash!==core.snapshotHash?
-                    {status:report.fingerprints?.binding===displayed.mechanics.snapshotHash&&report.admission==='inspectable'?'identical-binding':report.admission==='inspectable'?'historical-binding-candidate-review':'historical-compatible-candidate-unavailable',revision:displayed.revision}:
-                    inspectSaveBinding(displayed,report,{binding:core.snapshotHash,economyHash:core.economyHash})};
-        }
-        diagnosticDetails.onclick=()=>{
-            diagnosticOutput.hidden=false;
-            try {diagnosticOutput.textContent=JSON.stringify(diagnosticView(),null,2);}
-            catch(error){diagnosticOutput.textContent=error.message;}
-        };
-        diagnosticExport.onclick=()=>{
-            try {
-                const data=JSON.stringify(diagnosticView(),null,2);
-                const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
-                const a=document.createElement('a');a.href=url;a.download='mvc-diagnostics.json';a.click();
-                setTimeout(()=>URL.revokeObjectURL(url),1000);
-                status.textContent='Diagnostic export requested. Check your downloads.';
-            }catch(error){status.textContent=error.message;}
-        };
-        add('h4','Selected save migration');
-        selectedBindingStatus=add('p','No save selected.');
-        selectedBindingStatus.setAttribute('id','mvc-selected-binding');
-        Object.assign(selectedBindingStatus.style,{whiteSpace:'pre-wrap',overflowWrap:'anywhere'});
-        const migrationStatus=add('p','Choose a save and preview the current MVE candidate. No automatic changes.');
-        migrationStatus.setAttribute('id','mvc-migration-status');
-        const choiceInput=add('textarea');
-        choiceInput.setAttribute('id','mvc-migration-choices');
-        choiceInput.setAttribute('aria-label','Explicit migration choices (JSON)');
-        choiceInput.placeholder='Optional explicit choices: JSON object';
-        choiceInput.value='{}';choiceInput.rows=3;
-        // Keep action buttons above long JSON in narrow mobile panels.
-        const migrationOutput=document.createElement('pre');
-        migrationOutput.setAttribute('id','mvc-migration-output');migrationOutput.hidden=true;
-        Object.assign(migrationOutput.style,{whiteSpace:'pre-wrap',overflowWrap:'anywhere',maxHeight:'480px',overflow:'auto'});
-        let migrationConfirm;
-        clearMigration=()=>{
-            migrationPreview=null;repo.cancelMigration();migrationOutput.hidden=true;migrationOutput.textContent='';
-            migrationStatus.textContent='Preview required for the selected save and current candidate.';
-            if(migrationConfirm)migrationConfirm.disabled=true;
-        };
-        choiceInput.oninput=clearMigration;
-        const previewButton=button('Preview save migration',async()=>{
-            clearMigration();
-            const s=selected(), epoch=refreshEpoch;
-            if(!connection.isCandidateCurrent())throw Error('No validated current MVE candidate. Refresh the MVE connection.');
-            const candidate=connection.getCandidate();if(!candidate)throw Error('Candidate changed.');
-            const choiceText=choiceInput.value,choices=JSON.parse(choiceText||'{}');
-            const preview=await repo.previewMigration(s.saveId,candidate,choices);
-            if(epoch!==refreshEpoch||choiceInput.value!==choiceText||!connection.isCandidateCurrent()) {clearMigration();throw Error('Candidate changed during preview.');}
-            migrationOutput.hidden=false;
-            migrationOutput.textContent=JSON.stringify(preview,null,2);
-            migrationStatus.textContent=preview.status==='identical'?'Identical binding. No migration or backup necessary.':
-                preview.status==='ready'?'Preview ready. Review every change before confirming.':
-                preview.status==='choices-required'?'Explicit choices required. Enter JSON using the exact keys and allowed values/ranges from the preview, then preview again.':
-                'Migration blocked. Review unresolved conflicts; no changes made.';
-            if(preview.status!=='identical')migrationStatus.textContent+=' ('+preview.requirements.length+' choice requirements; '+preview.blockers.length+' blockers.)';
-            if(preview.status==='ready'){migrationPreview={preview,epoch};migrationConfirm.disabled=false;}
-            return migrationStatus.textContent;
-        });
-        migrationConfirm=button('Confirm authorized migration',async()=>{
-            const s=selected(), pending=migrationPreview;
-            if(!pending||pending.preview.saveId!==s.saveId||pending.epoch!==refreshEpoch||!connection.isCandidateCurrent())throw Error('Create a current ready migration preview first.');
-            if(prompt('Migrate only this selected save? Review the preview and export a save backup first. Type MIGRATE to authorize.')!=='MIGRATE')return 'Migration canceled.';
-            migrationConfirm.disabled=true;migrationPreview=null;
-            try {
-                await repo.migrate(s.saveId,pending.preview.token,'MIGRATE',{isCurrent:binding=>
-                    pending.epoch===refreshEpoch&&connection.isCandidateCurrent()&&connection.getStatus().binding===binding});
-                await refresh(s.saveId);
-                migrationStatus.textContent='Authorized migration committed. Previous revision retained in rotating backups.';
-                return migrationStatus.textContent;
-            }catch(error){clearMigration();migrationStatus.textContent='Migration failed; refresh and inspect before retrying. '+error.message;throw error;}
-        });
-        migrationConfirm.disabled=true;
-        const migrationDetails=add('button','Show / hide migration details');
-        migrationDetails.type='button';migrationDetails.className='menu_button';
-        migrationDetails.onclick=()=>{if(migrationOutput.textContent)migrationOutput.hidden=!migrationOutput.hidden;};
-        panel.append(migrationOutput);
-        // A read-only inspector, not a replacement for the pinned gameplay core.
-        add('h4', 'Mechanical reference inspector');
-        const referenceSource = add('select');
-        referenceSource.setAttribute('aria-label', 'Reference source');
-        referenceSource.setAttribute('id', 'mvc-reference-source');
-        for (const [label,value] of [['Live MVE candidate (last refresh)','live-candidate'],['Default frozen references','frozen'],['Selected save binding','selected']])
-            referenceSource.add(new Option(label,value));
-        referenceSource.value = 'live-candidate';
-        const referenceKind = add('select');
-        referenceKind.setAttribute('aria-label', 'Mechanical reference type');
-        referenceKind.setAttribute('id', 'mvc-reference-kind');
-        for (const [label,value] of [['Species / form','form'],['Ability ID','ability'],['Ability name / alias','ability-name'],
-            ['Move ID','move'],['Item ID','item'],['Growth curve (form ID)','growth'],['Evolution (form ID)','evolutions'],['Learnset (form ID)','learnset']])
-            referenceKind.add(new Option(label,value));
-        referenceKind.value = 'form';
-        const query = add('input');
-        query.type = 'text';
-        query.setAttribute('aria-label', 'Stable identifier or ability name');
-        query.setAttribute('id', 'mvc-reference-query');
-        query.placeholder = 'alola:decidueye';
-        query.autocomplete = 'off';
-        const inspectButton = add('button', 'Inspect mechanical reference');
-        inspectButton.type = 'button';
-        inspectButton.className = 'menu_button';
-        const inspectOutput = add('pre', 'Choose a reference source, type and ID.');
-        inspectOutput.setAttribute('id', 'mvc-reference-output');
-        inspectOutput.setAttribute('role', 'status');
-        Object.assign(inspectOutput.style,{whiteSpace:'pre-wrap',overflowWrap:'anywhere',maxHeight:'480px',overflow:'auto'});
-        let candidateResolver = null, frozenResolver = null;
-        const clearInspection = () => { inspectOutput.textContent = 'Choose a reference source, type and ID.'; };
-        referenceSource.onchange = clearInspection;
-        referenceKind.onchange = clearInspection;
-        query.oninput = clearInspection;
-        inspectButton.onclick = async () => {
-            try {
-                const id = query.value.trim();
-                if (!id) throw Error('Enter a stable identifier (or exact ability name for the alias lookup).');
-                let resolver;
-                if (referenceSource.value === 'frozen') {
-                    frozenResolver ??= createMechanicalResolver({snapshot,references,source:'frozen'});
-                    resolver = frozenResolver;
-                } else if(referenceSource.value==='selected') {
-                    const s=selected(), bound=await repo.boundSnapshot(s.saveId);
-                    if(displayed?.saveId!==s.saveId||displayed?.revision!==s.revision||referenceSource.value!=='selected')throw Error('Selection changed.');
-                    resolver=createMechanicalResolver({snapshot:bound,references,pinnedSnapshot:snapshot,source:s.mechanics.snapshotHash===core.snapshotHash?'frozen':'live-candidate'});
-                } else if (referenceSource.value === 'live-candidate') {
-                    if (!connection.isCandidateCurrent()) throw Error('No current live candidate. Refresh the MVE connection or explicitly select frozen references.');
-                    if (!candidateResolver) {
-                        const candidate = connection.getCandidate();
-                        if (!candidate) throw Error('Live candidate changed. Refresh the MVE connection.');
-                        candidateResolver = createMechanicalResolver({snapshot:candidate,references,pinnedSnapshot:snapshot,source:'live-candidate'});
-                    }
-                    resolver = candidateResolver;
-                } else throw Error('Unknown reference source.');
-                const result=resolver.lookup(referenceKind.value,id);
-                if(referenceSource.value==='selected')result.source='selected-save-binding';
-                inspectOutput.textContent = JSON.stringify(result, null, 2);
-            } catch (error) { inspectOutput.textContent = 'Reference lookup unavailable: ' + error.message; }
-        };
-        async function probe() {
-            refreshEpoch++;clearMigration();
-            reconnect.disabled = true;
-            candidateResolver = null;
-            clearInspection();
-            inspectButton.disabled = true;
-            diagnosticDetails.disabled=diagnosticExport.disabled=true;
-            diagnosticOutput.hidden=true;diagnosticOutput.textContent='';
-            diagnosticSummary.textContent='Checking candidate…';
-            try {
-                const result = connection.refresh();
-                connectionStatus.textContent = formatMveStatus(connection.getStatus());
-                connectionStatus.textContent = formatMveStatus(await result);
-                diagnosticSummary.textContent=formatDiagnosticSummary(connection.getDiagnostics());
-            } catch (error) {
-                connectionStatus.textContent = 'MVE connection check failed: ' + error.message + '. Gameplay remains pinned.';
-                diagnosticSummary.textContent='Diagnostics unavailable.';
-            } finally { reconnect.disabled = false; inspectButton.disabled = false;
-                diagnosticDetails.disabled=diagnosticExport.disabled=false; }
-        }
-        reconnect.onclick = ()=>{if(!busy&&!reconnect.disabled)return probe();};
-        await action(async () => {
-            await refresh();
-            return 'Use one device and tab at a time. Export backups before switching devices.';
-        });
-        await probe();
-    } catch (error) {
-        status.textContent = 'MVC unavailable. ' + error.message;
-    }
-}
-
-if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });
-else mount();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
