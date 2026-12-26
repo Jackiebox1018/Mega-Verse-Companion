@@ -3,6 +3,7 @@ import { createRepository } from './core/persistence.js';
 import { accountAdapter } from './core/account.js';
 import { createMveConnection, formatMveStatus } from './core/mve-connection.js';
 import { createMechanicalResolver } from './core/mechanical-resolver.js';
+import { createCandidateDiagnostics, connectionDiagnostic, inspectSaveBinding, formatDiagnosticSummary } from './core/mechanical-diagnostics.js';
 
 const context = () => globalThis.SillyTavern.getContext();
 
@@ -226,6 +227,9 @@ async function mount() {
         // references. Discovery never calls repository operations or replaces them.
         const connection = createMveConnection({
             references, pinnedBinding: core.snapshotHash, pinnedEconomyHash: core.economyHash,
+            diagnoseCandidate: createCandidateDiagnostics({pinnedSnapshot:snapshot,references,economy,
+                pinnedBinding:core.snapshotHash,pinnedEconomyHash:core.economyHash}),
+            diagnoseFailure: connectionDiagnostic,
         });
         add('h4', 'MVE connection (read-only)');
         const connectionStatus = add('p', formatMveStatus(connection.getStatus()));
@@ -235,6 +239,42 @@ async function mount() {
         const reconnect = add('button', 'Refresh MVE connection');
         reconnect.type = 'button';
         reconnect.className = 'menu_button';
+        add('h4', 'Mechanical database diagnostics');
+        const diagnosticSummary = add('p', 'Not checked yet.');
+        diagnosticSummary.setAttribute('id', 'mvc-diagnostic-summary');
+        diagnosticSummary.setAttribute('role', 'status');
+        Object.assign(diagnosticSummary.style,{whiteSpace:'pre-wrap',overflowWrap:'anywhere'});
+        const diagnosticDetails = add('button', 'Inspect database diagnostics');
+        diagnosticDetails.type='button'; diagnosticDetails.className='menu_button';
+        const diagnosticExport = add('button', 'Export diagnostic report (JSON)');
+        diagnosticExport.type='button'; diagnosticExport.className='menu_button';
+        const diagnosticOutput = add('pre', '');
+        diagnosticOutput.hidden=true;
+        diagnosticOutput.setAttribute('id','mvc-diagnostic-output');
+        Object.assign(diagnosticOutput.style,{whiteSpace:'pre-wrap',overflowWrap:'anywhere',maxHeight:'480px',overflow:'auto'});
+        function diagnosticView() {
+            const report=connection.getDiagnostics();
+            if(!report)throw Error('Run an MVE connection check first.');
+            if(report.admission==='inspectable'&&!connection.isCandidateCurrent())
+                throw Error('Provider changed. Refresh before inspecting or exporting diagnostics.');
+            // No save contents or IDs in the export; only a current binding assessment.
+            return {...report,checkedAt:connection.getStatus().checkedAt,
+                selectedSaveBinding:inspectSaveBinding(displayed,report,{binding:core.snapshotHash,economyHash:core.economyHash})};
+        }
+        diagnosticDetails.onclick=()=>{
+            diagnosticOutput.hidden=false;
+            try {diagnosticOutput.textContent=JSON.stringify(diagnosticView(),null,2);}
+            catch(error){diagnosticOutput.textContent=error.message;}
+        };
+        diagnosticExport.onclick=()=>{
+            try {
+                const data=JSON.stringify(diagnosticView(),null,2);
+                const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+                const a=document.createElement('a');a.href=url;a.download='mvc-diagnostics.json';a.click();
+                setTimeout(()=>URL.revokeObjectURL(url),1000);
+                status.textContent='Diagnostic export requested. Check your downloads.';
+            }catch(error){status.textContent=error.message;}
+        };
         // A read-only inspector, not a replacement for the pinned gameplay core.
         add('h4', 'Mechanical reference inspector');
         const referenceSource = add('select');
@@ -293,13 +333,19 @@ async function mount() {
             candidateResolver = null;
             clearInspection();
             inspectButton.disabled = true;
+            diagnosticDetails.disabled=diagnosticExport.disabled=true;
+            diagnosticOutput.hidden=true;diagnosticOutput.textContent='';
+            diagnosticSummary.textContent='Checking candidate…';
             try {
                 const result = connection.refresh();
                 connectionStatus.textContent = formatMveStatus(connection.getStatus());
                 connectionStatus.textContent = formatMveStatus(await result);
+                diagnosticSummary.textContent=formatDiagnosticSummary(connection.getDiagnostics());
             } catch (error) {
                 connectionStatus.textContent = 'MVE connection check failed: ' + error.message + '. Gameplay remains pinned.';
-            } finally { reconnect.disabled = false; inspectButton.disabled = false; }
+                diagnosticSummary.textContent='Diagnostics unavailable.';
+            } finally { reconnect.disabled = false; inspectButton.disabled = false;
+                diagnosticDetails.disabled=diagnosticExport.disabled=false; }
         }
         reconnect.onclick = probe;
         await action(async () => {

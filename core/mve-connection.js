@@ -86,6 +86,7 @@ export function createMveConnection({
     getProvider = () => globalThis.MVEDataProvider,
     references, pinnedBinding, pinnedEconomyHash,
     waitAttempts = 8, waitMs = 150, timeoutMs = 5000,
+    diagnoseCandidate = null, diagnoseFailure = null,
 } = {}) {
     if (!plain(references) || !/^[a-f0-9]{64}$/.test(pinnedBinding ?? '') ||
         !/^[a-f0-9]{64}$/.test(pinnedEconomyHash ?? ''))
@@ -97,7 +98,7 @@ export function createMveConnection({
     const refs = clone(references);
     const pinned = { binding: pinnedBinding, economyHash: pinnedEconomyHash };
     let state = { state: 'idle', message: 'Not checked yet.', pinned: clone(pinned) };
-    let pending = null, candidate = null, observedProvider = null, everConnected = false;
+    let pending = null, candidate = null, observedProvider = null, everConnected = false, diagnostic = null;
     function observe() {
         try { return getProvider(); }
         catch { throw error('provider_error', 'Could not inspect MVE provider availability.'); }
@@ -108,6 +109,7 @@ export function createMveConnection({
     }
     async function run(waitForProvider) {
         candidate = null;
+        diagnostic = null;
         observedProvider = null;
         const context = { providerVersion: null, capabilities: null };
         state = { state: 'waiting', message: 'Checking MVE provider…', pinned: clone(pinned) };
@@ -128,10 +130,24 @@ export function createMveConnection({
                 throw error('incompatible_provider', 'Unsupported MVE provider contract; expected version 1 with exportSnapshot().');
             const input = await request(provider, timeoutMs);
             current(provider);
-            const snapshot = copySnapshotEnvelope(input);
+            // D diagnoses an isolated copy before publication. Keep the B envelope
+            // gate and the original binding algorithm as independent checks.
+            let isolated;
+            try {isolated = diagnoseCandidate ? clone(input) : input;}
+            catch {throw error('invalid_snapshot','Snapshot could not be isolated.');}
+            if (diagnoseCandidate) {
+                diagnostic = await diagnoseCandidate(isolated);
+                current(provider);
+                if (diagnostic.admission !== 'inspectable')
+                    throw error(diagnostic.connectionState ?? 'invalid_snapshot', 'Candidate rejected by mechanical diagnostics. Inspect the diagnostic report.');
+            }
+            const snapshot = copySnapshotEnvelope(isolated);
             const snapshotHash = await fingerprint(snapshot);
             const binding = await fingerprint({ snapshot, references: refs });
             current(provider);
+            if (diagnostic && (diagnostic.fingerprints?.binding !== binding ||
+                diagnostic.fingerprints?.snapshotHash !== snapshotHash))
+                throw error('invalid_snapshot', 'Candidate diagnostic fingerprint mismatch.');
             const identical = binding === pinned.binding;
             candidate = snapshot;
             observedProvider = provider;
@@ -153,7 +169,10 @@ export function createMveConnection({
             observedProvider = null;
             // Only errors created inside this module can select a status. Provider
             // exceptions have already been translated in request().
-            state = { state: cause instanceof ConnectionError ? cause.code : 'provider_error', message: cause instanceof Error ? cause.message : String(cause),
+            const code = cause instanceof ConnectionError ? cause.code : 'provider_error';
+            if (diagnoseFailure && (!diagnostic || diagnostic.admission === 'inspectable' || code === 'provider_changed'))
+                diagnostic = diagnoseFailure(code, cause instanceof Error ? cause.message : String(cause));
+            state = { state: code, message: cause instanceof Error ? cause.message : String(cause),
                 ...context, pinned: clone(pinned), checkedAt: new Date().toISOString() };
         }
         return clone(state);
@@ -168,6 +187,7 @@ export function createMveConnection({
     }
     return Object.freeze({
         refresh,
+        getDiagnostics: () => diagnostic ? clone(diagnostic) : null,
         getStatus: () => clone(state), // last observation, not a continuous health claim
         isCandidateCurrent() {
             // Check global identity without copying a large snapshot for each
@@ -196,7 +216,7 @@ export function formatMveStatus(status) {
     if (status.binding) lines.push('Live candidate binding: ' + status.binding);
     lines.push('Active frozen binding: ' + status.pinned.binding,
         'Active frozen economy: ' + status.pinned.economyHash,
-        '0.3.0-C: read-only inspection. No live data is applied to saves.');
+        '0.3.0-D: read-only validation and inspection. No live data is applied to saves.');
     if (status.checkedAt) lines.push('Last check: ' + status.checkedAt);
     return lines.join('\n');
 }
