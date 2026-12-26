@@ -2,6 +2,7 @@ import { createCore, MVC_VERSION } from './core/state.js';
 import { createRepository } from './core/persistence.js';
 import { accountAdapter } from './core/account.js';
 import { createMveConnection, formatMveStatus } from './core/mve-connection.js';
+import { createMechanicalResolver } from './core/mechanical-resolver.js';
 
 const context = () => globalThis.SillyTavern.getContext();
 
@@ -234,15 +235,71 @@ async function mount() {
         const reconnect = add('button', 'Refresh MVE connection');
         reconnect.type = 'button';
         reconnect.className = 'menu_button';
+        // A read-only inspector, not a replacement for the pinned gameplay core.
+        add('h4', 'Mechanical reference inspector');
+        const referenceSource = add('select');
+        referenceSource.setAttribute('aria-label', 'Reference source');
+        referenceSource.setAttribute('id', 'mvc-reference-source');
+        for (const [label,value] of [['Live MVE candidate (last refresh)','live-candidate'],['Active frozen references','frozen']])
+            referenceSource.add(new Option(label,value));
+        referenceSource.value = 'live-candidate';
+        const referenceKind = add('select');
+        referenceKind.setAttribute('aria-label', 'Mechanical reference type');
+        referenceKind.setAttribute('id', 'mvc-reference-kind');
+        for (const [label,value] of [['Species / form','form'],['Ability ID','ability'],['Ability name / alias','ability-name'],
+            ['Move ID','move'],['Item ID','item'],['Growth curve (form ID)','growth'],['Evolution (form ID)','evolutions'],['Learnset (form ID)','learnset']])
+            referenceKind.add(new Option(label,value));
+        referenceKind.value = 'form';
+        const query = add('input');
+        query.type = 'text';
+        query.setAttribute('aria-label', 'Stable identifier or ability name');
+        query.setAttribute('id', 'mvc-reference-query');
+        query.placeholder = 'alola:decidueye';
+        query.autocomplete = 'off';
+        const inspectButton = add('button', 'Inspect mechanical reference');
+        inspectButton.type = 'button';
+        inspectButton.className = 'menu_button';
+        const inspectOutput = add('pre', 'Choose a reference source, type and ID.');
+        inspectOutput.setAttribute('id', 'mvc-reference-output');
+        inspectOutput.setAttribute('role', 'status');
+        Object.assign(inspectOutput.style,{whiteSpace:'pre-wrap',overflowWrap:'anywhere',maxHeight:'480px',overflow:'auto'});
+        let candidateResolver = null, frozenResolver = null;
+        const clearInspection = () => { inspectOutput.textContent = 'Choose a reference source, type and ID.'; };
+        referenceSource.onchange = clearInspection;
+        referenceKind.onchange = clearInspection;
+        query.oninput = clearInspection;
+        inspectButton.onclick = () => {
+            try {
+                const id = query.value.trim();
+                if (!id) throw Error('Enter a stable identifier (or exact ability name for the alias lookup).');
+                let resolver;
+                if (referenceSource.value === 'frozen') {
+                    frozenResolver ??= createMechanicalResolver({snapshot,references,source:'frozen'});
+                    resolver = frozenResolver;
+                } else if (referenceSource.value === 'live-candidate') {
+                    if (!connection.isCandidateCurrent()) throw Error('No current live candidate. Refresh the MVE connection or explicitly select frozen references.');
+                    if (!candidateResolver) {
+                        const candidate = connection.getCandidate();
+                        if (!candidate) throw Error('Live candidate changed. Refresh the MVE connection.');
+                        candidateResolver = createMechanicalResolver({snapshot:candidate,references,pinnedSnapshot:snapshot,source:'live-candidate'});
+                    }
+                    resolver = candidateResolver;
+                } else throw Error('Unknown reference source.');
+                inspectOutput.textContent = JSON.stringify(resolver.lookup(referenceKind.value,id), null, 2);
+            } catch (error) { inspectOutput.textContent = 'Reference lookup unavailable: ' + error.message; }
+        };
         async function probe() {
             reconnect.disabled = true;
+            candidateResolver = null;
+            clearInspection();
+            inspectButton.disabled = true;
             try {
                 const result = connection.refresh();
                 connectionStatus.textContent = formatMveStatus(connection.getStatus());
                 connectionStatus.textContent = formatMveStatus(await result);
             } catch (error) {
                 connectionStatus.textContent = 'MVE connection check failed: ' + error.message + '. Gameplay remains pinned.';
-            } finally { reconnect.disabled = false; }
+            } finally { reconnect.disabled = false; inspectButton.disabled = false; }
         }
         reconnect.onclick = probe;
         await action(async () => {

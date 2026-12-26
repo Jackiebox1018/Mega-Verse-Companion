@@ -169,9 +169,15 @@ export function createMveConnection({
     return Object.freeze({
         refresh,
         getStatus: () => clone(state), // last observation, not a continuous health claim
+        isCandidateCurrent() {
+            // Check global identity without copying a large snapshot for each
+            // inspector lookup. Same-object pack edits require explicit refresh.
+            if (!candidate) return false;
+            try { return observe() === observedProvider; }
+            catch { return false; }
+        },
         getCandidate() {
-            // A provider replacement invalidates the last candidate even before
-            // another explicit refresh. No reference returned to outside code.
+            // Do not return a reference into the connection manager.
             if (!candidate) return null;
             try { if (observe() !== observedProvider) return null; }
             catch { return null; }
@@ -190,7 +196,7 @@ export function formatMveStatus(status) {
     if (status.binding) lines.push('Live candidate binding: ' + status.binding);
     lines.push('Active frozen binding: ' + status.pinned.binding,
         'Active frozen economy: ' + status.pinned.economyHash,
-        '0.3.0-B: read-only discovery. No live data is applied to saves.');
+        '0.3.0-C: read-only inspection. No live data is applied to saves.');
     if (status.checkedAt) lines.push('Last check: ' + status.checkedAt);
     return lines.join('\n');
 }
