@@ -1,7 +1,45 @@
-# Mega-Verse Companion 0.2.0 RC1 — private testing candidate
+# Mega-Verse Companion 0.3.0-B — Live MVE Connection (Preview)
 
-Install the contents of this repository as a SillyTavern third-party extension. Keep the existing MVC folder name when replacing a manual installation; do not run two copies. MVE remains separate. Use HTTPS or localhost and a fork exposing SillyTavern.getContext().accountStorage and Web Locks. Use one active device/tab at a time. Export backups before upgrading.
+Private development checkpoint • December 26, 2026
 
-Import save (JSON) preserves identity and rejects duplicates. Import as new timeline validates the original checksum and compatibility, then creates new save/slot IDs and revision zero while preserving trainer and Pokemon identities and gameplay. Delete selected save requires typing DELETE; it removes the save, its internal backups and chat associations. Export first. Existing compatible mvc.save/1 saves remain readable; new transactions update version metadata. Incompatible/unbound saves are rejected; no automatic migration. No server-side atomic CAS or whole-repository recovery guarantee. Development controls are for disposable testing only.
+B discovers the existing MVE v1 provider, acquires and isolates its snapshot, checks the basic envelope, reports pack versions/capabilities and compares the full legacy binding against the frozen references. This is a **read-only connection checkpoint**. Even a matching live candidate is not used to replace the active gameplay core. Existing saves, gameplay controls and all 0.2.0 mechanics remain pinned. No new MVE build is required.
 
-Test Windows export -> mobile import -> grant test money -> export -> Windows import as new timeline. Check both original and copy balances, Pokemon, inventory, progression and fingerprints. Do not edit exported JSON. Live portability not yet verified. Keep repository private pending redistribution permission review. Project acknowledges Deiomo's companion architecture and Momentum inspiration; no Momentum source is included in this extension package. Pokemon belongs to its respective rights holders. No license grant for third-party content is implied.
+## Install for a disposable test
+
+1. Export important timelines using the existing MVC **Export save** control; keep backups elsewhere. Back up the existing extension directory or private GitHub repository revision. Use one tab and one device at a time. Ideally test on a disposable account or timeline.
+2. Extract the Test-Extension ZIP. Its root contains `manifest.json`, `index.js`, `core/` and `data/`. Replace the contents of the **same** installed MVC directory beneath `public/scripts/extensions/third-party/` (or upload to the root of the existing private MVC GitHub repository and update through your usual ST extension workflow). Retain the original folder name; no second MVC instance. Do not upload the entire development ZIP or change MVE.
+3. Reload SillyTavern or reopen TauriTavern. Locate **Mega-Verse Companion 0.3.0-B — Live MVE Integration (preview)** in Extensions. Its panel continues to use the original account storage and explicit save selection.
+4. Locate **MVE connection (read-only)** near the bottom. It checks automatically after mounting, waiting up to about 1.2 seconds for an absent provider. Press **Refresh MVE connection** to recheck any time, especially after importing MVE packs. The displayed status is the last observation, not continuous monitoring.
+5. If your imported MVE data are exactly the frozen 0.9.6 set, expect **MVE — connected**, Provider contract 1, Alola 0.6 RC1, Abilities 0.6.1, Moves 0.7.8, 814 forms/436 abilities/58 moves, and **Live data matches the frozen gameplay binding**. Both displayed binding hashes must equal `490c1c1e37f8fc386c48594e719ec68ca1e777b867efa9a29c5a6bc185bdaabc`. Economy remains pinned to `072ac2af179bf534a3adb7d5dabebc9a83289b7e64c1f99827e1556a384a7c0d`; v1 does not supply a live economy. Installed extension version cannot be inferred from provider contract 1.
+6. If **not detected**, check whether MVE is installed/enabled and initialized; absence of the global does not prove it is uninstalled. If **missing packs**, check MVE's Alola, Ability and Move import controls. v1 does not identify which one is missing. If **different live data detected**, do not replace packs or attempt a migration; capture the status and hashes. The frozen gameplay binding is *not* changed.
+7. Select a disposable save, or create one, enable development mode, grant Petreon and finish setup. Note save revision, trainer money, inventory and party. Refresh the MVE connection again and verify the displayed state remains unchanged. For a transfer test, export the save and compare the save payload/checksum before and after refresh. Never remove production packs just to simulate failure; automated tests already cover the missing-pack/provider cases.
+8. Report Windows desktop and/or iOS TauriTavern status, observed hashes, unchanged revision and any errors separately. Desktop/mobile live verification is **pending**. The final stable milestone requires real host evidence; current passing tests use a simulated host.
+
+Restore the frozen 0.2.0 installation if needed, using your pre-test export backups. Save schemas are unchanged; explicit gameplay actions, new saves and branches on this build stamp writer version 0.3.0-B, while imports and connection refresh preserve existing writer version and revisions. The original 0.2.0 core validates mechanics rather than enforcing an exact writer-version string; rollback is not automatic.
+
+## Existing state controls
+
+| Control | Behavior |
+|---|---|
+| Import save (JSON) | Validate a compatible export; preserve identity; reject duplicate. |
+| Import as new timeline | Independent slot at revision zero; retain Pokémon/trainer identities. |
+| Branch save | Copy selected save into a new timeline; no chat reassociation. |
+| Associate current chat | Explicit mapping by chat ID in existing account repository. |
+| Load current chat save | Select associated save, or clear selection if none. |
+| Recover latest backup | Restore previous state as a new revision; three rotating backups. |
+| Delete selected save | Requires typing DELETE; removes slot, backups and chat associations. Export first. |
+
+The host must provide `SillyTavern.getContext().accountStorage`, Web Locks, Web Crypto and structured cloning. HTTPS or localhost required. No npm install or build step for the extension. Manual cross-device transfer via export/import remains supported by the inherited implementation, but the 0.3.0-B checkpoint has not been live-tested on either platform.
+
+## Current boundaries
+
+- Unchanged `mvc.repository.v1`, `mvc.save/1`, `mvc.export/1`, `mvc.snapshot/1` and chat mappings. No automatic mechanics rebind, save migration, historical bundle archive or gameplay state mutation from provider refresh.
+- The connection manager checks contract and structure, clones candidates and computes full legacy fingerprints. Full dependency/version policy, mechanical reference reconciliation and diagnostics are C/D; migration and historical bundles E. A different fingerprint can reflect metadata, not necessarily balance.
+- Asynchronous provider deadline is five seconds; synchronous host code cannot be interrupted. Late asynchronous answers are ignored. Provider v1 gives only aggregate missing-packs error. Do not infer specific pack readiness or installed extension version.
+- Economy is still the frozen MVC economy, not a live MVE input. Petreon overlay, Chandelure Ghostlight, growth references, PP, economy and additive Offense Rule unchanged. No full battle engine, automatic campaign actions, or authority for the narrative layer to mutate state.
+- Local AccountStorage readback is not server durability or cross-device protection. Use one device/tab at a time. Preserve external backups. Import trusted JSON only.
+- Testing: 57 inherited checks, plus 15 new offline checks. No real desktop/mobile verification in B yet.
+
+## Credits
+
+Mega-Verse Project • MVC and MVE. Momentum Companion by Deiomo and Momentum RPG design by Hans Fajardo are acknowledged as references, along with Writer's Block Unlimited 5 and VOHAD Companion / Voyage of Hopes and Dreams. No Momentum source is bundled. Preserve applicable attribution and MIT notices if adapting licensed code. Pokémon and Pokémon Showdown belong to their respective rights holders. Keep this build private pending redistribution review.
