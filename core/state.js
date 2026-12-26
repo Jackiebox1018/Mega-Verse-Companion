@@ -3,7 +3,7 @@ import {partyOperation} from './party.js';
 import {auditForms} from './form-audit.js';
 import {buildReferences,experienceForLevel,levelFromExperience} from './references.js';
 // Independent state core. No narrative command bridge.
-export const MVC_VERSION = '0.3.0-rc.1';
+export const MVC_VERSION = '0.3.0';
 const stats=['hp','atk','def','spa','spd','spe'];
 const check=(ok,msg)=>{if(!ok)throw new Error(msg)};
 const integer=(v,min,max)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
