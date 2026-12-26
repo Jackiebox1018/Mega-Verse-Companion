@@ -155,7 +155,7 @@ export function createMveConnection({
             state = {
                 state: 'connected', message: identical ?
                     'Live data matches the frozen gameplay binding.' :
-                    'Different live data detected. Candidate only; gameplay remains on the frozen binding.',
+                    'Different live data detected. Candidate only; each save retains its committed binding.',
                 ...context, pinned: clone(pinned),
                 versions: clone(snapshot.versions),
                 counts: { forms: snapshot.forms.length, abilities: snapshot.abilities.length, moves: snapshot.moves.length },
@@ -214,9 +214,9 @@ export function formatMveStatus(status) {
     if (status.versions) lines.push('Packs: ' + status.versions.alola + ' | Abilities ' + status.versions.abilities + ' | Moves ' + status.versions.moves);
     if (status.counts) lines.push('Records: ' + status.counts.forms + ' forms, ' + status.counts.abilities + ' abilities, ' + status.counts.moves + ' moves');
     if (status.binding) lines.push('Live candidate binding: ' + status.binding);
-    lines.push('Active frozen binding: ' + status.pinned.binding,
-        'Active frozen economy: ' + status.pinned.economyHash,
-        '0.3.0-D: read-only validation and inspection. No live data is applied to saves.');
+    lines.push('Default frozen binding: ' + status.pinned.binding,
+        'Default frozen economy: ' + status.pinned.economyHash,
+        '0.3.0-E: refresh is read-only. No live data is applied to saves by refreshing; migration requires explicit approval.');
     if (status.checkedAt) lines.push('Last check: ' + status.checkedAt);
     return lines.join('\n');
 }

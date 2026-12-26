@@ -315,5 +315,5 @@ export function formatDiagnosticSummary(report) {
         'Comparison: '+(diff?.classification??'unavailable'),
         'Diagnostic groups: '+c.fatal+' fatal | '+c.restriction+' restrictions | '+c.warning+' warnings | '+c.info+' notices',
         ...(diff?['Record changes (including raw registry): '+diff.totals.added+' added, '+diff.totals.modified+' modified, '+diff.totals.removed+' removed']:[]),
-        'Read-only. Active gameplay and saved state remain frozen.'].join('\n');
+        'Read-only. Each save retains its committed mechanical binding unless explicitly migrated.'].join('\n');
 }

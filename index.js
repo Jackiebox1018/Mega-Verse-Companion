@@ -1,5 +1,6 @@
 import { createCore, MVC_VERSION } from './core/state.js';
 import { createRepository } from './core/persistence.js';
+import { createMechanicalBundles } from './core/migration.js';
 import { accountAdapter } from './core/account.js';
 import { createMveConnection, formatMveStatus } from './core/mve-connection.js';
 import { createMechanicalResolver } from './core/mechanical-resolver.js';
@@ -58,7 +59,8 @@ async function mount() {
         ]);
         const references = { growth, items, pp };
         const core = await createCore(snapshot, references, economy);
-        const repo = createRepository(core, accountAdapter(context().accountStorage, navigator.locks));
+        const bundleManager=createMechanicalBundles({snapshot,references,economy,core});
+        const repo = createRepository(core, accountAdapter(context().accountStorage, navigator.locks),bundleManager);
         const select = add('select');
         select.setAttribute('aria-label', 'MVC save');
         select.style.maxWidth = '100%';
@@ -67,6 +69,9 @@ async function mount() {
         let busy = false;
         let developmentId = null;
         let displayed = null;
+        let migrationPreview=null, refreshEpoch=0;
+        let clearMigration=()=>{migrationPreview=null;repo.cancelMigration();};
+        let selectedBindingStatus=null;
 
         function selected() {
             if (!select.value || select.value !== displayed?.saveId) throw Error('Select a save first.');
@@ -78,8 +83,10 @@ async function mount() {
             grants.hidden = !id;
         }
         async function refresh(id = select.value) {
+            clearMigration();
             displayed = null;
             readout.textContent = 'No save selected';
+            if(selectedBindingStatus)selectedBindingStatus.textContent='No save selected.';
             const list = await repo.list();
             select.replaceChildren(new Option('Select a save', ''));
             for (const s of list) select.add(new Option(s.name + ' — rev ' + s.revision, s.id));
@@ -88,6 +95,7 @@ async function mount() {
             if (select.value) {
                 displayed = await repo.read(select.value);
                 readout.textContent = JSON.stringify(displayed, null, 2);
+                if(selectedBindingStatus)selectedBindingStatus.textContent='Selected save binding: '+(displayed.mechanics.snapshotHash===core.snapshotHash?'default frozen':'historical')+'\n'+displayed.mechanics.snapshotHash;
             }
         }
         async function action(fn) {
@@ -191,7 +199,7 @@ async function mount() {
         });
         button('Recover latest backup', async () => {
             const s = selected();
-            if (!confirm('Restore the previous gameplay revision?')) return 'Recovery canceled.';
+            if (!confirm('Restore the previous gameplay revision and its mechanical binding?')) return 'Recovery canceled.';
             await repo.recover(s.saveId, 0, s.revision);
             await refresh(s.saveId);
             return saved;
@@ -259,7 +267,9 @@ async function mount() {
                 throw Error('Provider changed. Refresh before inspecting or exporting diagnostics.');
             // No save contents or IDs in the export; only a current binding assessment.
             return {...report,checkedAt:connection.getStatus().checkedAt,
-                selectedSaveBinding:inspectSaveBinding(displayed,report,{binding:core.snapshotHash,economyHash:core.economyHash})};
+                selectedSaveBinding:displayed&&displayed.mechanics.snapshotHash!==core.snapshotHash?
+                    {status:report.fingerprints?.binding===displayed.mechanics.snapshotHash&&report.admission==='inspectable'?'identical-binding':report.admission==='inspectable'?'historical-binding-candidate-review':'historical-compatible-candidate-unavailable',revision:displayed.revision}:
+                    inspectSaveBinding(displayed,report,{binding:core.snapshotHash,economyHash:core.economyHash})};
         }
         diagnosticDetails.onclick=()=>{
             diagnosticOutput.hidden=false;
@@ -275,12 +285,64 @@ async function mount() {
                 status.textContent='Diagnostic export requested. Check your downloads.';
             }catch(error){status.textContent=error.message;}
         };
+        add('h4','Selected save migration');
+        selectedBindingStatus=add('p','No save selected.');
+        selectedBindingStatus.setAttribute('id','mvc-selected-binding');
+        Object.assign(selectedBindingStatus.style,{whiteSpace:'pre-wrap',overflowWrap:'anywhere'});
+        const migrationStatus=add('p','Choose a save and preview the current MVE candidate. No automatic changes.');
+        migrationStatus.setAttribute('id','mvc-migration-status');
+        const choiceInput=add('textarea');
+        choiceInput.setAttribute('id','mvc-migration-choices');
+        choiceInput.setAttribute('aria-label','Explicit migration choices (JSON)');
+        choiceInput.placeholder='Optional explicit choices: JSON object';
+        choiceInput.value='{}';choiceInput.rows=3;
+        const migrationOutput=add('pre','');
+        migrationOutput.setAttribute('id','mvc-migration-output');migrationOutput.hidden=true;
+        Object.assign(migrationOutput.style,{whiteSpace:'pre-wrap',overflowWrap:'anywhere',maxHeight:'480px',overflow:'auto'});
+        let migrationConfirm;
+        clearMigration=()=>{
+            migrationPreview=null;repo.cancelMigration();migrationOutput.hidden=true;migrationOutput.textContent='';
+            migrationStatus.textContent='Preview required for the selected save and current candidate.';
+            if(migrationConfirm)migrationConfirm.disabled=true;
+        };
+        choiceInput.oninput=clearMigration;
+        const previewButton=button('Preview save migration',async()=>{
+            clearMigration();
+            const s=selected(), epoch=refreshEpoch;
+            if(!connection.isCandidateCurrent())throw Error('No validated current MVE candidate. Refresh the MVE connection.');
+            const candidate=connection.getCandidate();if(!candidate)throw Error('Candidate changed.');
+            const choiceText=choiceInput.value,choices=JSON.parse(choiceText||'{}');
+            const preview=await repo.previewMigration(s.saveId,candidate,choices);
+            if(epoch!==refreshEpoch||choiceInput.value!==choiceText||!connection.isCandidateCurrent()) {clearMigration();throw Error('Candidate changed during preview.');}
+            migrationOutput.hidden=false;
+            migrationOutput.textContent=JSON.stringify(preview,null,2);
+            migrationStatus.textContent=preview.status==='identical'?'Identical binding. No migration or backup necessary.':
+                preview.status==='ready'?'Preview ready. Review every change before confirming.':
+                preview.status==='choices-required'?'Explicit choices required. Enter JSON using the exact keys and allowed values/ranges from the preview, then preview again.':
+                'Migration blocked. Review unresolved conflicts; no changes made.';
+            if(preview.status==='ready'){migrationPreview={preview,epoch};migrationConfirm.disabled=false;}
+            return migrationStatus.textContent;
+        });
+        migrationConfirm=button('Confirm authorized migration',async()=>{
+            const s=selected(), pending=migrationPreview;
+            if(!pending||pending.preview.saveId!==s.saveId||pending.epoch!==refreshEpoch||!connection.isCandidateCurrent())throw Error('Create a current ready migration preview first.');
+            if(prompt('Migrate only this selected save? Review the preview and export a save backup first. Type MIGRATE to authorize.')!=='MIGRATE')return 'Migration canceled.';
+            migrationConfirm.disabled=true;migrationPreview=null;
+            try {
+                await repo.migrate(s.saveId,pending.preview.token,'MIGRATE',{isCurrent:binding=>
+                    pending.epoch===refreshEpoch&&connection.isCandidateCurrent()&&connection.getStatus().binding===binding});
+                await refresh(s.saveId);
+                migrationStatus.textContent='Authorized migration committed. Previous revision retained in rotating backups.';
+                return migrationStatus.textContent;
+            }catch(error){clearMigration();migrationStatus.textContent='Migration failed; refresh and inspect before retrying. '+error.message;throw error;}
+        });
+        migrationConfirm.disabled=true;
         // A read-only inspector, not a replacement for the pinned gameplay core.
         add('h4', 'Mechanical reference inspector');
         const referenceSource = add('select');
         referenceSource.setAttribute('aria-label', 'Reference source');
         referenceSource.setAttribute('id', 'mvc-reference-source');
-        for (const [label,value] of [['Live MVE candidate (last refresh)','live-candidate'],['Active frozen references','frozen']])
+        for (const [label,value] of [['Live MVE candidate (last refresh)','live-candidate'],['Default frozen references','frozen'],['Selected save binding','selected']])
             referenceSource.add(new Option(label,value));
         referenceSource.value = 'live-candidate';
         const referenceKind = add('select');
@@ -308,7 +370,7 @@ async function mount() {
         referenceSource.onchange = clearInspection;
         referenceKind.onchange = clearInspection;
         query.oninput = clearInspection;
-        inspectButton.onclick = () => {
+        inspectButton.onclick = async () => {
             try {
                 const id = query.value.trim();
                 if (!id) throw Error('Enter a stable identifier (or exact ability name for the alias lookup).');
@@ -316,6 +378,10 @@ async function mount() {
                 if (referenceSource.value === 'frozen') {
                     frozenResolver ??= createMechanicalResolver({snapshot,references,source:'frozen'});
                     resolver = frozenResolver;
+                } else if(referenceSource.value==='selected') {
+                    const s=selected(), bound=await repo.boundSnapshot(s.saveId);
+                    if(displayed?.saveId!==s.saveId||displayed?.revision!==s.revision||referenceSource.value!=='selected')throw Error('Selection changed.');
+                    resolver=createMechanicalResolver({snapshot:bound,references,pinnedSnapshot:snapshot,source:s.mechanics.snapshotHash===core.snapshotHash?'frozen':'live-candidate'});
                 } else if (referenceSource.value === 'live-candidate') {
                     if (!connection.isCandidateCurrent()) throw Error('No current live candidate. Refresh the MVE connection or explicitly select frozen references.');
                     if (!candidateResolver) {
@@ -325,10 +391,13 @@ async function mount() {
                     }
                     resolver = candidateResolver;
                 } else throw Error('Unknown reference source.');
-                inspectOutput.textContent = JSON.stringify(resolver.lookup(referenceKind.value,id), null, 2);
+                const result=resolver.lookup(referenceKind.value,id);
+                if(referenceSource.value==='selected')result.source='selected-save-binding';
+                inspectOutput.textContent = JSON.stringify(result, null, 2);
             } catch (error) { inspectOutput.textContent = 'Reference lookup unavailable: ' + error.message; }
         };
         async function probe() {
+            refreshEpoch++;clearMigration();
             reconnect.disabled = true;
             candidateResolver = null;
             clearInspection();
@@ -347,7 +416,7 @@ async function mount() {
             } finally { reconnect.disabled = false; inspectButton.disabled = false;
                 diagnosticDetails.disabled=diagnosticExport.disabled=false; }
         }
-        reconnect.onclick = probe;
+        reconnect.onclick = ()=>{if(!busy&&!reconnect.disabled)return probe();};
         await action(async () => {
             await refresh();
             return 'Use one device and tab at a time. Export backups before switching devices.';
