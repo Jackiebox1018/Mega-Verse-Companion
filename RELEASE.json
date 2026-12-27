@@ -1,9 +1,9 @@
 {
-  "release": "0.5.0-C2",
-  "version": "0.5.0-c.2",
+  "release": "0.5.0-C2.1",
+  "version": "0.5.0-c.2.1",
   "channel": "private-development-test",
   "date": "2026-12-26",
-  "hostBuild": "0.5.0-c.2",
+  "hostBuild": "0.5.0-c.2.1",
   "runtimeBuild": "0.4.0-rc.1",
   "engine": "@pkmn/sim@0.11.3",
   "baseline": 7,
@@ -15,8 +15,8 @@
   "snapshotHash": "490c1c1e37f8fc386c48594e719ec68ca1e777b867efa9a29c5a6bc185bdaabc",
   "economyHash": "072ac2af179bf534a3adb7d5dabebc9a83289b7e64c1f99827e1556a384a7c0d",
   "parent": {
-    "filename": "MVC-0.5.0-C1-Development.zip",
-    "sha256": "84a0d067e7bf9bcfaea10146c8bf6c46a8ba075008313aa7a275f82ab16a437e"
+    "filename": "MVC-0.5.0-C2-Development.zip",
+    "sha256": "4988a07d04ea8d7f25f44adc84ef842e3a2738dc2465eb91df33a491a15f6b73"
   },
   "execution": {
     "schema": "mvc.execution.catalog/1",
@@ -35,12 +35,13 @@
     "workerByteIdentical": true,
     "coreAndDataByteIdentical": true,
     "guardSourceHash": "96f46b0f814bfb7ba71485adb6931e71627335ec7bbdb315ac43ea9347b824e0",
-    "mainSha256": "a52d9ed6c8ac5028faafb1eea25a5aa592b41fb7d0e63f142a3c5d10dbabd206",
+    "mainSha256": "260de222a2e3a356257bac1e6567a5782d8baafe48e7530b68c5c98d4c8ff4aa",
     "freshSimulatorRebuild": false,
     "workerEnforcesB1BindingDirectly": false,
     "projectionWorkerSeparate": true,
     "dualWorkerSeparate": true,
-    "interactionWorkerSeparate": true
+    "interactionWorkerSeparate": true,
+    "edgeWorkerSeparate": true
   },
   "verification": {
     "freshFoundationChecks": 7,
@@ -49,7 +50,7 @@
     "freshB2ProjectionGroups": 19,
     "freshC1DualSlotGroups": 21,
     "freshIntegratedPanelGroup": 1,
-    "freshTotal": 225,
+    "freshTotal": 242,
     "dependencyBackedRC1GroupsNotRerun": 23,
     "B1iOSAccepted": true,
     "B2iOSAccepted": true,
@@ -57,9 +58,13 @@
     "actualC1Windows": false,
     "actualChromiumC1": false,
     "freshC2InteractionGroups": 30,
-    "actualC2iOS": false,
+    "actualC2iOS": true,
     "actualC2Windows": false,
-    "actualChromiumC2": false
+    "actualChromiumC2": false,
+    "freshC21EdgeGroups": 17,
+    "actualC21iOS": false,
+    "actualC21Windows": false,
+    "actualChromiumC21": false
   },
   "persistentCampaignHostBuild": "0.5.0-b.1",
   "projection": {
@@ -124,6 +129,34 @@
       "replacement creating/removing duplicate",
       "unequal simultaneous priority and overlapping callbacks",
       "advanced formats and other items"
+    ]
+  },
+  "edge": {
+    "schema": "mvc.edge.catalog/1",
+    "context": "finite-edge-diagnostic-only",
+    "catalogDigest": "7116a69fbdefa76e776eb46c3bf31edea67e288ba91a647fa55d86ab4a54dd31",
+    "decisionRegisterSha": "318c46274073b0619037060c305a8ca852b79934c945934b5a766c290fb5f849",
+    "referenceReportDigest": "6efa69192ad14f77cbc1b9c3c201d5af8851200f6e07bf0c5c1e37e9204902b5",
+    "fixtureDigest": "c96561c99545795d466e4444c737a1076800925e232ea5a4e4a8223b2d2e5a2e",
+    "worker": {
+      "bytes": 6663612,
+      "sha256": "b84381e5918e95baf872b638f841c9b159e8126480f2ad2907a1dbd241a42eb7"
+    },
+    "cases": 50,
+    "checks": 155,
+    "checkpoints": 213,
+    "callbacks": 912,
+    "heldCases": 2,
+    "gasRegistryEntryCreated": false,
+    "approvedMechanicsPromoted": 0,
+    "campaignExecutionAuthorized": false,
+    "holds": [
+      "special/unreviewed ability flags and lifecycle",
+      "Gas replacement/copy eligibility pending registry",
+      "overlapping callback scopes",
+      "advanced formats and unsupported items",
+      "arbitrary item removal/field suppression",
+      "unreviewed conditional assignments and custom effects"
     ]
   }
 }
