@@ -1,3 +1,16 @@
-MVC 0.5.0-C2.1 — Private checkpoint verification
-Fresh PASS: 7 foundation + 129 inherited state/persistence + 18 B1 + 19 B2 + 21 C1 + 30 C2 + 17 C2.1 + 1 integrated simulated host = 242/242 checks/groups. 106 current-stage tests, 129 legacy groups, all passing. Evidence C21-current-regressions.log, C21-legacy-regressions.log, C21-foundation.log. C2 actual iPhone report matched reference; C2.1 has no actual iOS/desktop/Windows verification yet. 23 dependency-backed RC1 groups not freshly rerun; no fresh dependency-backed simulator rebuild.
-50 completed actual simulator fixtures, 155 assertions, 213 deterministic checkpoints, 912 attributed callbacks and 2 deliberate rejected contexts. Native low-HP control before/patched/after exact. All revised generic rules MVAI-01 through MVAI-06 exercised, MVAI-07 holds special/unreviewed exceptions. Gas stays diagnostic-only (no registry/distribution), once and priority probes are instrumentation; Toxapex uses pinned actual Merciless/Poison Point assignment and temporary Regenerator without Hunker Down. No campaign permissions, no AccountStorage access/mutation during diagnostics. Integrated host performed retained B1 commit/recovery/backup cleanup. All four previous Workers and catalogs, original core/data and exact C2 parent frozen archive preserved. Existing notices preserved.
+MVC 0.5.0-C3 — 2026-12-26
+PASS 7 Foundation checks
+PASS 129 inherited state regression groups
+PASS 18 B1 execution groups
+PASS 19 B2 projection groups
+PASS 21 C1 dual-slot groups
+PASS 30 C2 interaction groups
+PASS 17 C2.1 edge groups
+PASS 18 C3 Offense Rule groups
+PASS 1 integrated simulated host group (final C3 host/Worker)
+TOTAL 260 fresh automated checks/groups, 0 failures in final verification.
+C3 diagnostic: 40 scenarios, 173 assertions, 44 damage calculations, 58 attributed contributions, 137 deterministic checkpoints; 3 single-ability native parity controls, pinned unmodified Gen VII control before/after; exact event/HP/PP/PRNG oracle and deterministic replay.
+C2.1 actual iPhone report accepted; C3 actual device verification pending.
+No changes to persistent campaign permissions, save schemas, registry definitions, prior Workers or frozen parent ZIP.
+23 historical dependency-backed RC1 groups not freshly rerun; dependency package rebuild not performed. Desktop/Windows live tests pending.
+Build/check and final logs in evidence. Inherited tests run before final C3-only guard change; final C3 and integrated host rerun on exact final Worker. Intermediate unit-test setup failure retained as initial-attempt evidence, corrected final suite passed.

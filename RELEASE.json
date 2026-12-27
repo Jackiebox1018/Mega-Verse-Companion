@@ -1,9 +1,9 @@
 {
-  "release": "0.5.0-C2.1",
-  "version": "0.5.0-c.2.1",
+  "release": "0.5.0-C3",
+  "version": "0.5.0-c.3",
   "channel": "private-development-test",
   "date": "2026-12-26",
-  "hostBuild": "0.5.0-c.2.1",
+  "hostBuild": "0.5.0-c.3",
   "runtimeBuild": "0.4.0-rc.1",
   "engine": "@pkmn/sim@0.11.3",
   "baseline": 7,
@@ -15,8 +15,8 @@
   "snapshotHash": "490c1c1e37f8fc386c48594e719ec68ca1e777b867efa9a29c5a6bc185bdaabc",
   "economyHash": "072ac2af179bf534a3adb7d5dabebc9a83289b7e64c1f99827e1556a384a7c0d",
   "parent": {
-    "filename": "MVC-0.5.0-C2-Development.zip",
-    "sha256": "4988a07d04ea8d7f25f44adc84ef842e3a2738dc2465eb91df33a491a15f6b73"
+    "filename": "MVC-0.5.0-C2.1-Development.zip",
+    "sha256": "70e1c8203ec9e2f18443274ca494b4bb9b1410de004d8af7592e5aad5a7222b6"
   },
   "execution": {
     "schema": "mvc.execution.catalog/1",
@@ -35,13 +35,14 @@
     "workerByteIdentical": true,
     "coreAndDataByteIdentical": true,
     "guardSourceHash": "96f46b0f814bfb7ba71485adb6931e71627335ec7bbdb315ac43ea9347b824e0",
-    "mainSha256": "260de222a2e3a356257bac1e6567a5782d8baafe48e7530b68c5c98d4c8ff4aa",
+    "mainSha256": "b3f0d0546021f4808c2baa6cc3cbac02023e2fa8237e6a501b7d67ac7d399969",
     "freshSimulatorRebuild": false,
     "workerEnforcesB1BindingDirectly": false,
     "projectionWorkerSeparate": true,
     "dualWorkerSeparate": true,
     "interactionWorkerSeparate": true,
-    "edgeWorkerSeparate": true
+    "edgeWorkerSeparate": true,
+    "offenseWorkerSeparate": true
   },
   "verification": {
     "freshFoundationChecks": 7,
@@ -50,7 +51,7 @@
     "freshB2ProjectionGroups": 19,
     "freshC1DualSlotGroups": 21,
     "freshIntegratedPanelGroup": 1,
-    "freshTotal": 242,
+    "freshTotal": 260,
     "dependencyBackedRC1GroupsNotRerun": 23,
     "B1iOSAccepted": true,
     "B2iOSAccepted": true,
@@ -62,9 +63,13 @@
     "actualC2Windows": false,
     "actualChromiumC2": false,
     "freshC21EdgeGroups": 17,
-    "actualC21iOS": false,
+    "actualC21iOS": true,
     "actualC21Windows": false,
-    "actualChromiumC21": false
+    "actualChromiumC21": false,
+    "freshC3OffenseGroups": 18,
+    "actualC3iOS": false,
+    "actualC3Windows": false,
+    "actualChromiumC3": false
   },
   "persistentCampaignHostBuild": "0.5.0-b.1",
   "projection": {
@@ -157,6 +162,34 @@
       "advanced formats and unsupported items",
       "arbitrary item removal/field suppression",
       "unreviewed conditional assignments and custom effects"
+    ]
+  },
+  "offense": {
+    "schema": "mvc.offense.catalog/1",
+    "context": "finite-offense-diagnostic-only",
+    "catalogDigest": "e69e2f053738420845732c6c45484419cfc67952b7c97776fe3d6de955d4c081",
+    "referenceReportDigest": "aa981a85fc15f7a5451063880de0e54d195a409c3dd421b83445b2df40663924",
+    "fixtureDigest": "a5e75a0a86220978853b9d3e7a3021ee3a65312a7cde50476a6e880198661301",
+    "worker": {
+      "bytes": 6655500,
+      "sha256": "784751f52a3bbb1dd8a6bb58c5ce59e6a48f322e8d4489bdbdec11f888457458"
+    },
+    "cases": 40,
+    "checks": 173,
+    "checkpoints": 137,
+    "damageCalculations": 44,
+    "contributions": 58,
+    "nativeControls": 3,
+    "nativeBaselineControlExact": true,
+    "realSlicingPiercingOverlapCount": 0,
+    "approvedMechanicsPromoted": 0,
+    "campaignExecutionAuthorized": false,
+    "holds": [
+      "cross-stage or stat-changing offensive abilities: individual handler audit",
+      "unreviewed custom move execution, conversion and special damage",
+      "OHKO classification bonuses excluded; native OHKO execution beyond exclusion fixture held",
+      "Z-Moves, transformations and advanced formats",
+      "arbitrary abilities, moves, items and persistent campaign execution"
     ]
   }
 }
