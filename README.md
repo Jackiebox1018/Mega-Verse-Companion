@@ -1,21 +1,19 @@
-# MVC 0.5.0-B2 — Runtime Pokémon projection test (PRIVATE DEVELOPMENT)
+# MVC 0.5.0-C1 — Independent ability/passive dispatch test (PRIVATE DEVELOPMENT)
 
-B2 introduces the simulator's read-only approved stat/type/form and ability-slot projection. It does not authorize extra playable battles or activate any new abilities/passives. The B1 main campaign integration test and its frozen Worker remain unchanged.
+C1 adds a separate controlled dual-slot diagnostic Worker. It runs actual Gen VII simulator turns and instrumented callbacks, not a production or campaign battle. Neither original registry ability handlers nor extra Pokémon are newly authorized. The B1 campaign panel and B2 projection panel/Workers are retained unchanged.
 
-## Safe upgrade
+## Upgrade
 
-1. Ensure no active B1 disposable battle remains; finish or explicitly discard and clean any old test first. Export important saves. Use one device/tab.
-2. Replace the existing main MVC extension's files with the root of the B2 Test-Extension ZIP. Do not install alongside B1. Keep MVE and its existing approved database packs. The new projection-worker.js must be beside battle-worker.js and index.js.
-3. Fully restart SillyTavern/TauriTavern. Verify **Mega-Verse Companion 0.5.0-B2 — Worker runtime 0.4.0-rc.1**. The unchanged disposable campaign panel still identifies B1, deliberately.
+1. Finish/explicitly discard and clean any previous disposable campaign on its originating version. Export important saves. One device/tab; no duplicate MVC installations.
+2. Replace main MVC extension folder contents with this Test-Extension ZIP root (all three Worker files beside index.js). Keep MVE and approved data as installed.
+3. Fully restart TauriTavern/SillyTavern. Main header **Mega-Verse Companion 0.5.0-C1 — Worker runtime 0.4.0-rc.1**. B1 and B2 panel labels remain their own identities by design.
 
-## New B2 live test (no campaign battle necessary)
+## New C1 test
 
-1. Scroll to **MVC 0.5.0-B2 — Runtime Pokémon projection test**.
-2. Press **Run B2 Pokémon projection test**. No save selection or new test timeline is necessary. The diagnostic verifies the exact local Worker and constructs one unstarted side with approved frozen forms in a local simulator Dex.
-3. Expect **PASS — 12 forms, 26 cases, 29 verified engine readbacks**. Native controls and fingerprints match. The text rows show actual simulator stats and typing, main-slot selection and passive metadata. No effect executed and no save changed.
-4. Press **Export B2 projection report (JSON)** and send the JSON. Optionally repeat the test; the projection is deterministic and starts a fresh Worker each time.
-5. If unavailable/stopped, screenshot the status and stop. Check that both Worker files were installed. No repository editing or actual campaign testing needed.
+1. Scroll to **MVC 0.5.0-C1 — Independent ability/passive dispatch test**.
+2. Press **Run C1 dual-slot dispatch test**. No save selection or disposable timelines needed. The fixed fixture exercises real simulator switch-in, two-hit action, switch out, reentry, faint and forced replacement. All actions are predeclared test inputs only.
+3. Expected: **PASS — 71 slot activations, 8 deterministic checkpoints; native parity and replay exact. No saves changed.**
+4. Press **Export C1 dual-slot report (JSON)** and send the JSON. The exact deterministic report verification also tests source/target attribution, main-before-passive, separate state and once-per-battle counters, duplicate rejection, relay/blocking, native cross-owner tie RNG and native single-slot parity.
+5. If STOPPED, screenshot error and stop. Reinstall the complete root contents if Worker asset missing or SHA mismatch. No campaign editing needed.
 
-Petreon is Rock, 130/65/110/60/95/65; level 50 projection 205/85/130/80/115/85. The three selected main options keep Dry Skin metadata. Redux Chandelure keeps Ghostlight. Toxapex selects Poison Point or Hunker Down based on the assigned main. Mega Golisopod is simply constructed in its described form; it did not Mega Evolve. All type effectiveness values are intrinsic typing without ability effects. Protect included only as a construction placeholder, not a movepool assertion. Real campaigns remain ineligible for combat. No account state mutation or temporary effect can be committed from the projection Worker.
-
-Development verification used separate actual simulator Worker threads and simulated host code; no fresh actual B2 iOS or Windows accepted yet. Preserve attribution/notices. Private testing only.
+The 71 callbacks include diagnostic-only real simulator lifecycle/move/hit events and explicit test relay/ordering events (38 main, 33 passive); they do not imply 71 implemented registry abilities. No actual MVE custom ability execution, Skill Swap, Trace, Role Play, Gastro Acid, Neutralizing Gas, Mold Breaker/passive bypass, Ability Shield or Offense Rule implementation yet. Unequal simultaneous priorities held for creator clarification. No new production execution or persistence. Keep third-party notices; private testing only.

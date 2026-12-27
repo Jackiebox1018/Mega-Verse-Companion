@@ -1,9 +1,9 @@
 {
-  "release": "0.5.0-B2",
-  "version": "0.5.0-b.2",
+  "release": "0.5.0-C1",
+  "version": "0.5.0-c.1",
   "channel": "private-development-test",
   "date": "2026-12-26",
-  "hostBuild": "0.5.0-b.2",
+  "hostBuild": "0.5.0-c.1",
   "runtimeBuild": "0.4.0-rc.1",
   "engine": "@pkmn/sim@0.11.3",
   "baseline": 7,
@@ -15,8 +15,8 @@
   "snapshotHash": "490c1c1e37f8fc386c48594e719ec68ca1e777b867efa9a29c5a6bc185bdaabc",
   "economyHash": "072ac2af179bf534a3adb7d5dabebc9a83289b7e64c1f99827e1556a384a7c0d",
   "parent": {
-    "filename": "MVC-0.5.0-B1-Development.zip",
-    "sha256": "eb506710343dbfbf9fd32435b6a53caf00f00da6dd3faaff0e4271a96f5d9f56"
+    "filename": "MVC-0.5.0-B2-Development.zip",
+    "sha256": "4f1db56fe514091ea58c0f29ee1e52541f6b388ee7dc8017fa221e485c95be3f"
   },
   "execution": {
     "schema": "mvc.execution.catalog/1",
@@ -35,23 +35,26 @@
     "workerByteIdentical": true,
     "coreAndDataByteIdentical": true,
     "guardSourceHash": "96f46b0f814bfb7ba71485adb6931e71627335ec7bbdb315ac43ea9347b824e0",
-    "mainSha256": "967f36488c1ee9dc2a5fea0182000c6d5e1a6b8f87cf03558bc2dc45ba41a09a",
+    "mainSha256": "ea51335c49b089b53aec3f05e4d563a67e82cb348f3c2f7331e71003f56d0769",
     "freshSimulatorRebuild": false,
     "workerEnforcesB1BindingDirectly": false,
-    "projectionWorkerSeparate": true
+    "projectionWorkerSeparate": true,
+    "dualWorkerSeparate": true
   },
   "verification": {
     "freshFoundationChecks": 7,
     "freshLegacyGroups": 129,
     "freshB1ExecutionGroups": 18,
     "freshB2ProjectionGroups": 19,
+    "freshC1DualSlotGroups": 21,
     "freshIntegratedPanelGroup": 1,
-    "freshTotal": 174,
+    "freshTotal": 195,
     "dependencyBackedRC1GroupsNotRerun": 23,
     "B1iOSAccepted": true,
-    "actualB2iOS": false,
-    "actualB2Windows": false,
-    "actualChromiumB2": false
+    "B2iOSAccepted": true,
+    "actualC1iOS": false,
+    "actualC1Windows": false,
+    "actualChromiumC1": false
   },
   "persistentCampaignHostBuild": "0.5.0-b.1",
   "projection": {
@@ -68,5 +71,22 @@
     "newCampaignMechanicsAuthorized": 0,
     "actualTurnsExecuted": 0,
     "abilityDispatchAuthorized": false
+  },
+  "dualSlot": {
+    "schema": "mvc.dual-slot.catalog/1",
+    "context": "diagnostic-only",
+    "catalogDigest": "0e8860b490e2b2d3ac1a47cc3c3f7fe6da7d28fd67a6008bf4f8d21796533480",
+    "referenceReportDigest": "faa4000354ff3242c315a05872e9b44ac0b20de9e6a9fec60ce5b53074708596",
+    "fixtureDigest": "b5540dbb8137da0df5262606d79c38bf5fea9cc51b8ef430f2bfba110c88bdd8",
+    "worker": {
+      "bytes": 6632580,
+      "sha256": "b98b14a8a1333461771c8d590b1d2bf9c2afd2c69868127725fc319a3bba95ea"
+    },
+    "mainCallbacks": 38,
+    "passiveCallbacks": 33,
+    "checkpoints": 8,
+    "journalSteps": 6,
+    "approvedMechanicsEnabled": 0,
+    "campaignExecutionAuthorized": false
   }
 }
