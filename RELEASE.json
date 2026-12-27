@@ -1,9 +1,9 @@
 {
-  "release": "0.5.0-B1",
-  "version": "0.5.0-b.1",
+  "release": "0.5.0-B2",
+  "version": "0.5.0-b.2",
   "channel": "private-development-test",
   "date": "2026-12-26",
-  "hostBuild": "0.5.0-b.1",
+  "hostBuild": "0.5.0-b.2",
   "runtimeBuild": "0.4.0-rc.1",
   "engine": "@pkmn/sim@0.11.3",
   "baseline": 7,
@@ -15,8 +15,8 @@
   "snapshotHash": "490c1c1e37f8fc386c48594e719ec68ca1e777b867efa9a29c5a6bc185bdaabc",
   "economyHash": "072ac2af179bf534a3adb7d5dabebc9a83289b7e64c1f99827e1556a384a7c0d",
   "parent": {
-    "filename": "MVC-0.4.0-Stable-Development.zip",
-    "sha256": "d963313aaae73e4898dfb2049a1a6217d1cc432c2ac939adcf9e6bbfff243da0"
+    "filename": "MVC-0.5.0-B1-Development.zip",
+    "sha256": "eb506710343dbfbf9fd32435b6a53caf00f00da6dd3faaff0e4271a96f5d9f56"
   },
   "execution": {
     "schema": "mvc.execution.catalog/1",
@@ -35,19 +35,38 @@
     "workerByteIdentical": true,
     "coreAndDataByteIdentical": true,
     "guardSourceHash": "96f46b0f814bfb7ba71485adb6931e71627335ec7bbdb315ac43ea9347b824e0",
-    "mainSha256": "35bbaa159644d66826bc6edaba5c79bb81af3edb1cb3c22f63e2f9a06d83fe34",
+    "mainSha256": "967f36488c1ee9dc2a5fea0182000c6d5e1a6b8f87cf03558bc2dc45ba41a09a",
     "freshSimulatorRebuild": false,
-    "workerEnforcesB1BindingDirectly": false
+    "workerEnforcesB1BindingDirectly": false,
+    "projectionWorkerSeparate": true
   },
   "verification": {
     "freshFoundationChecks": 7,
     "freshLegacyGroups": 129,
     "freshB1ExecutionGroups": 18,
-    "freshCompiledPanelWorkerGroups": 1,
-    "freshTotal": 155,
+    "freshB2ProjectionGroups": 19,
+    "freshIntegratedPanelGroup": 1,
+    "freshTotal": 174,
     "dependencyBackedRC1GroupsNotRerun": 23,
-    "actualB1iOS": false,
-    "actualB1Windows": false,
-    "actualChromiumB1": false
+    "B1iOSAccepted": true,
+    "actualB2iOS": false,
+    "actualB2Windows": false,
+    "actualChromiumB2": false
+  },
+  "persistentCampaignHostBuild": "0.5.0-b.1",
+  "projection": {
+    "schema": "mvc.projection.fixture-catalog/1",
+    "context": "projection-only-no-actions",
+    "catalogDigest": "cd1d01e183466b62ec42332ac696da294614d3c5f800bdbb58acaae7773ab28b",
+    "forms": 12,
+    "cases": 26,
+    "readbacks": 29,
+    "worker": {
+      "bytes": 6638515,
+      "sha256": "000d73724e33ee68916b2d35cc5228a791e280fcbb37935500fce5b61fd7491b"
+    },
+    "newCampaignMechanicsAuthorized": 0,
+    "actualTurnsExecuted": 0,
+    "abilityDispatchAuthorized": false
   }
 }

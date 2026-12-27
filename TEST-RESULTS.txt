@@ -1,14 +1,5 @@
-MVC 0.5.0-B1 — Verification checkpoint (December 26, 2026)
+MVC 0.5.0-B2 — Private checkpoint verification (December 26, 2026)
 
-FRESH RESULTS
-PASS 7/7 foundation checks (snapshot, Vikavolt, Decidueye, Offense Rule proof of concept, missing species, incompatible baseline, isolation).
-PASS 129/129 inherited state/persistence/regression groups, against B1 compiled host and frozen core/data.
-PASS 18/18 new B1 execution capability groups (catalog/holds/graph, dependency resolution, approved scope, immutable binding, mismatch and legacy lease rejection, actual repository persistence, unchanged existing campaign).
-PASS 1/1 compiled B1 host + actual frozen Worker on separate Node thread: historical save, trusted actions, stale rejection, MVE refresh, interrupted/terminal replay, execution binding and receipt, exact commit, reload, recovery, cleanup, old lease rejection.
-Total fresh checks / groups: 155. Evidence: evidence/b1-execution-final.log, b1-panel.log, b1-legacy.log.
-
-PACKAGING
-Exact parent Stable development archive and previous frozen lineage preserved. Verified Worker bytes 6,612,114 and SHA-256 86d2c31091208b46fa0837e940c212f3aee3cc3d5541f4fe6833996666ab0366; original common core and data unchanged. Build reproduces the compiled host from exact frozen parent plus source-level B1 guard and pinned catalog. No fresh simulator rebuild. 23 dependency-backed RC1 checks retain historical results, NOT freshly verified against B1 (pinned npm packages unavailable in this workspace).
-
-LIMITS
-No actual B1 iOS, Windows/SillyTavern or Chromium run yet. The new capability boundary is controller-side; the unchanged Worker independently enforces its existing narrow approved fixture. No new gameplay execution, no custom mechanics, no production-campaign eligibility, no cross-device synchronization. Current 0.5.0-B1 is a private development/test checkpoint, not a Stable release.
+Fresh PASS 7/7 foundation checks; 129/129 inherited state/persistence/regression groups; 18/18 B1 capability tests; 19/19 B2 projection tests; 1/1 integrated simulated host with actual separate B1 battle Worker and B2 projection Worker. 174 total fresh checks/groups. Evidence: B2-projection-and-B1-regressions.log, B2-integrated-panel.log, B2-legacy-regressions.log, B2-node-projection-report.json.
+B2 actual pinned simulator readback: 12 forms, 26 finite cases, 29 constructed Pokemon readbacks across all selected slot cases and a shared-origin side. Fresh Worker reports exactly reproduce; same-worker native pre/post controls match. Projection never starts a battle or authorizes ability effects. Host validates the bytes, binding and report; rejects unsupported RPC and tampered reports; AccountStorage unchanged during projection. Existing B1 campaign pipeline still passes interrupted reconstruction, commitment, duplicate rejection, recovery and cleanup.
+Exact B1 checkpoint includes 0.4 Stable and earlier lineage. B1 live iPhone acceptance verified by creator report and separate confirmation of interrupted replay. No new B2 live iOS, Windows, or actual Chromium verification. 23 historical dependency-backed RC1 groups not freshly rerun (pinned dependencies unavailable). No fresh simulator rebuild. Pinned old Worker and core/data remain byte-identical; B2 adds a separate projection-only Worker and panel. No new gameplay balance or persistent battle eligibility. Partial fixture coverage only.
