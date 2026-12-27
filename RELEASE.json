@@ -1,9 +1,9 @@
 {
-  "release": "0.5.0-C3",
-  "version": "0.5.0-c.3",
+  "release": "0.5.0-D1a",
+  "version": "0.5.0-d.1a",
   "channel": "private-development-test",
-  "date": "2026-12-26",
-  "hostBuild": "0.5.0-c.3",
+  "date": "2026-12-27",
+  "hostBuild": "0.5.0-d.1a",
   "runtimeBuild": "0.4.0-rc.1",
   "engine": "@pkmn/sim@0.11.3",
   "baseline": 7,
@@ -15,8 +15,8 @@
   "snapshotHash": "490c1c1e37f8fc386c48594e719ec68ca1e777b867efa9a29c5a6bc185bdaabc",
   "economyHash": "072ac2af179bf534a3adb7d5dabebc9a83289b7e64c1f99827e1556a384a7c0d",
   "parent": {
-    "filename": "MVC-0.5.0-C2.1-Development.zip",
-    "sha256": "70e1c8203ec9e2f18443274ca494b4bb9b1410de004d8af7592e5aad5a7222b6"
+    "filename": "MVC-0.5.0-C3-Development.zip",
+    "sha256": "c718a4e574ac957f0d3ace0bfae59a56eee76c4b352ab856e90e499704a0c152"
   },
   "execution": {
     "schema": "mvc.execution.catalog/1",
@@ -35,14 +35,15 @@
     "workerByteIdentical": true,
     "coreAndDataByteIdentical": true,
     "guardSourceHash": "96f46b0f814bfb7ba71485adb6931e71627335ec7bbdb315ac43ea9347b824e0",
-    "mainSha256": "b3f0d0546021f4808c2baa6cc3cbac02023e2fa8237e6a501b7d67ac7d399969",
+    "mainSha256": "0e16c12f0c8a4a4d07428448eb6d9599f528d8ec2c6d74a25231ab2397397b1c",
     "freshSimulatorRebuild": false,
     "workerEnforcesB1BindingDirectly": false,
     "projectionWorkerSeparate": true,
     "dualWorkerSeparate": true,
     "interactionWorkerSeparate": true,
     "edgeWorkerSeparate": true,
-    "offenseWorkerSeparate": true
+    "offenseWorkerSeparate": true,
+    "abilityWorkerSeparate": true
   },
   "verification": {
     "freshFoundationChecks": 7,
@@ -51,7 +52,7 @@
     "freshB2ProjectionGroups": 19,
     "freshC1DualSlotGroups": 21,
     "freshIntegratedPanelGroup": 1,
-    "freshTotal": 260,
+    "freshTotal": 282,
     "dependencyBackedRC1GroupsNotRerun": 23,
     "B1iOSAccepted": true,
     "B2iOSAccepted": true,
@@ -67,9 +68,13 @@
     "actualC21Windows": false,
     "actualChromiumC21": false,
     "freshC3OffenseGroups": 18,
-    "actualC3iOS": false,
+    "actualC3iOS": true,
     "actualC3Windows": false,
-    "actualChromiumC3": false
+    "actualChromiumC3": false,
+    "freshD1aAbilityGroups": 22,
+    "actualD1aiOS": false,
+    "actualD1aWindows": false,
+    "actualChromiumD1a": false
   },
   "persistentCampaignHostBuild": "0.5.0-b.1",
   "projection": {
@@ -191,5 +196,49 @@
       "Z-Moves, transformations and advanced formats",
       "arbitrary abilities, moves, items and persistent campaign execution"
     ]
+  },
+  "ability": {
+    "schema": "mvc.ability.catalog/1",
+    "context": "finite-gen7-singles-ability-fixtures",
+    "auditDigest": "b9eda36ba3eded6f11bb95e650875ebe9ac1e462314a673e7859e0320e245174",
+    "nativeInventoryDigest": "c0df1ff9196213e8abd4dda587a049b9ffd18e3ef8df74d49f392890b02dbb9b",
+    "registrySha": "883e17aac28fcc540a92b6d1b8427b63e3eb11593ef77fce7a37d260ac292792",
+    "holds": [
+      "all non-batch abilities except named retained diagnostic dependencies; identity conflicts and unresolved definitions held",
+      "Water Compaction with defensive bypass; component-specific review",
+      "unreviewed copying, swap and suppression re-entry semantics of complex lifecycle abilities",
+      "custom field/weather/terrain and Frostbite; D3",
+      "cross-stage offense and custom move execution; D2/D3",
+      "advanced formats, transformations, arbitrary contexts and persistent campaigns"
+    ],
+    "catalogDigest": "175bb3e8c5d954ff90563bb8040e531352a0475dc01e5ef3ec1af417fa54a2dc",
+    "verificationManifestDigest": "7addf670d6cdd51c1b8237df77e64d12330e3593dc699beac10ead3b9ea89bdc",
+    "referenceReportDigest": "f5ef7d51d6672120b1abd1e78ac8f2c140b46d6d0422435ef2db5d33e8eddb37",
+    "fixtureDigest": "e87a40c80bfaca91bcb417cbce950e381762ddb92677bbe3c585e359ebce9633",
+    "worker": {
+      "bytes": 6682487,
+      "sha256": "42c7a84282c4436c5e19622d578a5038ba9bd72565b96a5f25a4f414fe860645"
+    },
+    "handlers": 32,
+    "cases": 102,
+    "checks": 340,
+    "checkpoints": 324,
+    "callbacks": 256,
+    "nativeControls": 56,
+    "heldCases": 7,
+    "nativeParity": true,
+    "deterministicReplay": true,
+    "auditedRecords": 436,
+    "nativeNameMatches": 264,
+    "nativeIdentityMatches": 255,
+    "nativeIdentityConflicts": 9,
+    "batchBreakdown": {
+      "unmodifiedGenVII": 20,
+      "modifiedGenVII": 3,
+      "laterGenerationBackports": 3,
+      "originalMegaVerse": 6
+    },
+    "approvedMechanicsPromoted": 0,
+    "campaignExecutionAuthorized": false
   }
 }

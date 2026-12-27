@@ -1,9 +1,6 @@
-# Mega-Verse Companion 0.5.0-C3 (Private Test)
+# Mega-Verse Companion 0.5.0-D1a (Private Test)
+Replace entire MVC extension with the complete folder, including all seven Workers. Leave MVE unchanged. Restart. Run **MVC 0.5.0-D1a — Ability Registry batch test** / **Run D1a ability registry test**.
 
-Replace the entire MVC extension with this complete folder. Six Workers are required. Leave MVE unchanged. Restart SillyTavern/TauriTavern.
+Expected PASS — 32 handlers, 102 battle scenarios, 340 assertions, 7 held cases, 324 deterministic checkpoints; native parity and replay exact. No saves changed. Export **D1a ability registry report (JSON)**. The diagnostic may take longer than prior tests; allow up to 120 seconds. No other device tests or disposable campaign setup required.
 
-Run **MVC 0.5.0-C3 — Offense Rule damage test**, then **Run C3 Offense Rule test**. Expected PASS — 40 battle scenarios, 173 assertions, 44 damage calculations, 137 deterministic checkpoints; native oracle and replay exact. No saves changed. Export **C3 Offense Rule report (JSON)**.
-
-Tests Sharpness/Impale (synthetic overlap fixture only), Technician, Tough Claws, Iron Fist, native damage rounding, true classifications, suppression, duplicates, multi-hit, temporary copying and independent non-offense modifiers. No approved registry edits or campaign execution permission. No need to rerun the other device tests or prepare a disposable save. Prior five Workers and B1 campaign scope are unchanged. C2.1 iPhone report verified. C3 live iOS/desktop/Windows pending.
-
-Read RELEASE.json and TEST-RESULTS.txt. Original third-party notices remain included. Private testing only.
+D1a is the first reviewed ability batch, not all 436 abilities. No new persistent campaign permissions. C3 confirmed live on iPhone; D1a live tests pending. Preserve original licensing and notices. Private testing only.
