@@ -1,11 +1,14 @@
-MVC 0.4.0-RC1 — Release candidate verification (December 26, 2026)
-PASS 7/7 foundation checks (snapshot, Vikavolt, Decidueye, Offense Rule, missing species, incompatible baseline, isolation).
-PASS 129/129 inherited state and panel regression groups on RC1 core and compiled unified panel.
-PASS 24/24 current RC1 battle/controller/campaign groups (includes inherited E groups and three additional upgrade/cleanup groups; actual compiled panel exercised in Node with separate Worker thread).
-Current RC1: 160 passing checks/test groups (7 foundation + 129 legacy + 24 RC1).
-PASS 4/4 frozen B.1 and 20/20 frozen D test groups rerun without modifying their sources or builds. These historical regression groups overlap and are not counted in 160.
-- Core/version/Worker handshake align at 0.4.0-rc.1. New bundle SHA pinned in the main script. Fixture and capability manifest, mechanical data files and pinned engine dependencies unchanged vs E.
-- Actual frozen E-generated synthetic repositories tested: old committed/recovered data and receipts readable without writes, prior-build active lease blocked before dispatch, explicit test-only discard and exact cleanup restore original repository. Actual compiled panel tested for cross-build guard.
-- Cleanup returns exact durable repository readback, before/after unrelated digest equality, and original baseline comparison; preserves legitimate independent edits. Fixture tests demonstrate primary commit rev1/backup1 and recovery rev2/backup2, no independent change; original legacy repository and separate D sentinel preserved byte-for-byte after cleanup.
-- Pending intent crash, stale requests, duplicate commits, failed storage operations, tampered hashes and replay mismatch still fail closed. No new battle mechanics or real campaign eligibility.
-- Creator's E iOS evidence: reconstruction, commit, reload, duplicate rejection and recovery passed; actual cleanup not evidenced before export. RC1 live iOS/Windows acceptance pending. Chromium runtime unavailable (wrapper target absent); Node simulated host is not a real browser test. Exact historical Windows-installed Showdown version and cross-device atomicity unverified. Private candidate only.
+MVC 0.5.0-B1 — Verification checkpoint (December 26, 2026)
+
+FRESH RESULTS
+PASS 7/7 foundation checks (snapshot, Vikavolt, Decidueye, Offense Rule proof of concept, missing species, incompatible baseline, isolation).
+PASS 129/129 inherited state/persistence/regression groups, against B1 compiled host and frozen core/data.
+PASS 18/18 new B1 execution capability groups (catalog/holds/graph, dependency resolution, approved scope, immutable binding, mismatch and legacy lease rejection, actual repository persistence, unchanged existing campaign).
+PASS 1/1 compiled B1 host + actual frozen Worker on separate Node thread: historical save, trusted actions, stale rejection, MVE refresh, interrupted/terminal replay, execution binding and receipt, exact commit, reload, recovery, cleanup, old lease rejection.
+Total fresh checks / groups: 155. Evidence: evidence/b1-execution-final.log, b1-panel.log, b1-legacy.log.
+
+PACKAGING
+Exact parent Stable development archive and previous frozen lineage preserved. Verified Worker bytes 6,612,114 and SHA-256 86d2c31091208b46fa0837e940c212f3aee3cc3d5541f4fe6833996666ab0366; original common core and data unchanged. Build reproduces the compiled host from exact frozen parent plus source-level B1 guard and pinned catalog. No fresh simulator rebuild. 23 dependency-backed RC1 checks retain historical results, NOT freshly verified against B1 (pinned npm packages unavailable in this workspace).
+
+LIMITS
+No actual B1 iOS, Windows/SillyTavern or Chromium run yet. The new capability boundary is controller-side; the unchanged Worker independently enforces its existing narrow approved fixture. No new gameplay execution, no custom mechanics, no production-campaign eligibility, no cross-device synchronization. Current 0.5.0-B1 is a private development/test checkpoint, not a Stable release.
