@@ -4362,6 +4362,90 @@ function mountDualPanel({host,core,catalog,workerSha,workerBytes,assetURL,refere
  globalThis.addEventListener('pagehide',()=>{activeAbort?.abort();dispose()},{once:true});
 }
 const C1_DUAL_CATALOG={"schema":"mvc.dual-slot.catalog/1","build":"0.5.0-c.1","context":"diagnostic-only","engine":"@pkmn/sim@0.11.3","baseline":7,"workerBaseSha":"86d2c31091208b46fa0837e940c212f3aee3cc3d5541f4fe6833996666ab0366","b1CatalogDigest":"d0e08d70cb3867c91089ef940b0276cdf8d81c049cb108c5aacaccf33a6d9a75","b2CatalogDigest":"cd1d01e183466b62ec42332ac696da294614d3c5f800bdbb58acaae7773ab28b","snapshotHash":"490c1c1e37f8fc386c48594e719ec68ca1e777b867efa9a29c5a6bc185bdaabc","economyHash":"072ac2af179bf534a3adb7d5dabebc9a83289b7e64c1f99827e1556a384a7c0d","dispatchSourceSha":"0d96007b273787833a90eb2596f797d80a5ee63b87d632516735e291ef07497c","fixtureSourceSha":"d8b6181c2bc0b49a39552f6b8f899fdba1bde4da4f2134c27d83a1e841802162","seed":[1,2,3,4],"handlers":[{"stableId":"diagnostic:c1-main","id":"mvcc1probemain","name":"MVC C1 Probe Main","role":"main","version":"0.5.0-c.1","scope":"diagnostic-only"},{"stableId":"diagnostic:c1-passive","id":"mvcc1probepassive","name":"MVC C1 Probe Passive","role":"passive","version":"0.5.0-c.1","scope":"diagnostic-only"}],"moves":["scratch","ember","watergun","protect","doublekick","splash"],"rules":{"priority":"same priority only; hold unequal simultaneous pairs","duplicate":"same effect not dispatched twice","persistent":false,"transformations":false,"suppression":false,"offenseRule":false},"digest":"0e8860b490e2b2d3ac1a47cc3c3f7fe6da7d28fd67a6008bf4f8d21796533480"};
+// MVC C2 interaction diagnostic panel
+async function verifyInteractionReport(report,catalog,referenceDigest,fingerprint){
+ const need=(v,m)=>{if(!v)throw Error('C2 report: '+m)},same=async(a,b)=>await fingerprint(a)===await fingerprint(b);
+ const {digest,...body}=report??{};
+ need(report?.schema==='mvc.interaction.report/1'&&report.build===catalog.build&&report.context===catalog.context&&report.catalogDigest===catalog.digest&&report.snapshotHash===catalog.snapshotHash&&report.c1CatalogDigest===catalog.c1CatalogDigest&&report.b1CatalogDigest===catalog.b1CatalogDigest&&report.b2CatalogDigest===catalog.b2CatalogDigest&&report.baseline===7&&report.engine===catalog.engine,'binding mismatch');
+ need(await fingerprint(body)===digest,'report checksum mismatch');
+ need(report.nativeParity===true&&report.isolated===true&&report.deterministicReplay===true&&report.accountStorageUsed===false&&report.campaignExecutionAuthorized===false&&report.approvedMechanicsPromoted===0&&report.gasRegistryEntryCreated===false,'unsafe diagnostic scope');
+ const f={cases:report.cases,rejected:report.rejected};
+ need(await fingerprint(f)===report.fixtureDigest&&report.fixtureDigest===report.replayDigest&&await same(report.nativeControls.before,report.nativeControls.patched)&&await same(report.nativeControls.before,report.nativeControls.after),'replay/native mismatch');
+ need(await same(report.holds,catalog.rules.holds),'hold register mismatch');
+ const ids=new Map(catalog.handlers.map(x=>[x.stableId,x]));
+ const stats={cases:f.cases.length,checks:0,checkpoints:0,callbacks:0,heldCases:f.rejected.length};
+ const names=new Set();for(const c of f.cases){
+  need(typeof c.name==='string'&&!names.has(c.name)&&c.checks.length>0&&c.checkpoints.length===c.journal.length+1,'case coverage mismatch');names.add(c.name);
+  stats.checks+=c.checks.length;stats.checkpoints+=c.checkpoints.length;
+  for(const [i,e] of c.events.entries()){
+   need(e.ordinal===i+1&&Number.isSafeInteger(e.frame)&&e.frame>=0&&['main','passive'].includes(e.slot)&&ids.has(e.ability)&&ids.get(e.ability).version===e.version,'event attribution mismatch');
+   if(e.kind==='callback')stats.callbacks++;
+  }
+  for(const p of c.checkpoints){
+   need(Number.isSafeInteger(p.eventCount)&&p.eventCount>=0&&p.eventCount<=c.events.length&&/^[0-9a-f]{64}$/.test(p.engineStateHash),'invalid checkpoint');
+   need(await fingerprint({engineStateHash:p.engineStateHash,slots:p.slots,events:c.events.slice(0,p.eventCount),serial:p.serial})===p.hash,'checkpoint digest mismatch');
+   for(const o of p.slots){
+    need(o.slots.length===2&&o.slots[0].role==='main'&&o.slots[1].role==='passive'&&o.mainNative===ids.get(o.slots[0].effective)?.id&&o.mainBase===ids.get(o.slots[0].assigned)?.id,'slot identity mismatch');
+    need(o.slots.every(s=>s.enabled===(s.reason===null)&&(!s.assigned||ids.has(s.assigned))&&(!s.effective||ids.has(s.effective))),'slot eligibility mismatch');
+   }
+  }
+  need(await same(c.final,c.checkpoints.at(-1).slots),'final slot readback mismatch');
+ }
+ for(const k of ['skill-swap-none','skill-swap-user','skill-swap-target','role-play-open','role-play-shield','trace-main','trace-passive','trace-main-shield','trace-passive-shield','trace-empty-passive','gastro-acid-open','gastro-acid-shield','neutralizing-gas-open','neutralizing-gas-shield','gas-faint','two-gas-sources','gas-enters-midbattle','gas-and-gastro-acid','same-effect-duplicate','mold-breaker-main','mold-breaker-main-shield','mold-breaker-passive','mold-breaker-passive-shield','mold-breaker-pressure','suppressed-mold-breaker'])need(names.has(k),'missing scenario '+k);
+ const held=new Set();for(const h of f.rejected){need(typeof h.name==='string'&&!held.has(h.name)&&h.reason.startsWith('C2 held: '),'hold rejection mismatch');held.add(h.name)}
+ for(const k of ['gas-holder-second-slot','gas-passive','trace-shielded-donor','role-play-shielded-donor','replacement-duplicate','swap-while-suppressed','acid-on-gas'])need(held.has(k),'missing rejected context '+k);
+ need(await same(stats,report.summary)&&stats.cases===25&&stats.checks===95&&stats.checkpoints===125&&stats.callbacks===652&&stats.heldCases===7,'summary coverage mismatch');
+ need(digest===referenceDigest,'deterministic reference mismatch');return true;
+}
+function mountInteractionPanel({host,core,catalog,workerSha,workerBytes,assetURL,referenceDigest,fingerprint,verifyReport}){
+ const p=document.createElement('section');p.id='mvc-c2-dual';host.append(p);
+ const add=(tag,text='')=>{const n=document.createElement(tag);n.textContent=text;p.append(n);return n};
+ add('h4','MVC 0.5.0-C2 — Ability and passive interaction test');
+ add('p','Runs fixed native battle fixtures, slot interaction adapters, and exact deterministic replay. No campaign saves or new ability assignments authorized.');
+ const status=add('p','Ready — run the fixed interaction diagnostic.');status.id='mvc-c2-status';status.setAttribute('role','status');
+ const run=add('button','Run C2 ability/passive interaction test'),exp=add('button','Export C2 interaction report (JSON)'),result=add('pre');
+ run.type=exp.type='button';run.className=exp.className='menu_button';exp.disabled=true;result.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:380px;overflow:auto';
+ let output=null,worker=null,blob=null,activeAbort=null,busy=false;
+ function dispose(){worker?.terminate();worker=null;if(blob){URL.revokeObjectURL(blob);blob=null}}
+ async function withWorker(url){return new Promise((resolve,reject)=>{
+  let phase='ready',finished=false,timer;
+  const signal=activeAbort.signal,stop=()=>finish(Error('Diagnostic cancelled'));
+  function finish(error,response){if(finished)return;finished=true;clearTimeout(timer);signal.removeEventListener('abort',stop);dispose();if(error){error.diagnosticPhase=phase;reject(error)}else resolve(response);}
+  try{
+   if(signal.aborted)throw Error('Cancelled');worker=new Worker(url,{name:'mvc-interaction-c2'});timer=setTimeout(()=>finish(Error('C2 Worker timed out')),60000);signal.addEventListener('abort',stop,{once:true});
+   worker.onerror=e=>{e.preventDefault?.();finish(Error(e.message||'C2 Worker failed'))};worker.onmessageerror=()=>finish(Error('C2 message decode error'));
+   worker.onmessage=({data})=>{
+    if(phase==='ready'){
+     if(data?.schema!=='mvc.interaction.ready/1'||data.build!==catalog.build||data.catalogDigest!==catalog.digest){finish(Error('C2 Worker handshake mismatch'));return}
+     phase='result';worker.postMessage({schema:'mvc.interaction.command/1',op:'run',catalogDigest:catalog.digest});return;
+    }
+    if(data?.schema!=='mvc.interaction.response/1'||data.ok!==true){finish(Error(data?.error||'Bad C2 response'));return}finish(null,data.report);
+   }
+  }catch(e){finish(e)}
+ })}
+ run.onclick=async event=>{
+  if(!event?.isTrusted||busy)return;busy=true;run.disabled=true;exp.disabled=true;output=null;result.textContent='';activeAbort=new AbortController();
+  try{
+   if(core.snapshotHash!==catalog.snapshotHash||core.economyHash!==catalog.economyHash)throw Error('Frozen mechanical bundle mismatch');
+   status.textContent='Verifying local C2 Worker…';const loader={assetPath:assetURL.pathname,assetScheme:assetURL.protocol,expectedBytes:workerBytes,expectedSha256:workerSha};
+   const response=await fetch(assetURL,{signal:activeAbort.signal,cache:'no-cache'});loader.httpStatus=response.status;loader.contentType=response.headers.get('content-type');
+   if(!response.ok)throw Error('C2 Worker file unavailable');const bytes=await response.arrayBuffer();loader.bytes=bytes.byteLength;if(bytes.byteLength!==workerBytes)throw Error('C2 Worker size mismatch');
+   loader.sha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');if(loader.sha256!==workerSha)throw Error('C2 Worker SHA-256 mismatch');loader.integrity='verified';
+   status.textContent='Running actual simulator interactions and replay…';let report;
+   try{loader.transport='direct';report=await withWorker(assetURL.href)}
+   catch(e){if(activeAbort.signal.aborted||e.diagnosticPhase!=='ready')throw e;loader.directError=String(e.message||e);loader.transport='blob';blob=URL.createObjectURL(new Blob([bytes],{type:'text/javascript'}));report=await withWorker(blob)}
+   await verifyReport(report,catalog,referenceDigest,fingerprint);
+   output={schema:'mvc.interaction.host-report/1',hostBuild:catalog.build,host:navigator.userAgent,loader,interactions:report,verified:true,at:new Date().toISOString()};
+   status.textContent='PASS — 25 battle scenarios, 95 assertions, 7 held cases, 125 deterministic checkpoints; native parity and replay exact. No saves changed.';
+   result.textContent='Skill Swap and Role Play: main only; temporary assignment cleanup.\nTrace: matching slot, missing passive and shield cases.\nGastro Acid and Gas: both slots; switching, fainting, overlapping suppressors.\nAbility Shield protects both. Mold Breaker: main/passive source, eligible defensive bypass, Pressure retained.\n25 scenarios, 95 semantic assertions, 7 rejected contexts; 652 attributed native callbacks.\nNative controls and exact replay matched. No registry entry for Gas; no campaign permissions.';
+   exp.disabled=false;
+  }catch(e){status.textContent='STOPPED — '+String(e.message||e)+'; no campaign result generated.'}
+  finally{dispose();busy=false;run.disabled=false;activeAbort=null;}
+ };
+ exp.onclick=event=>{if(!event?.isTrusted||!output)return;const url=URL.createObjectURL(new Blob([JSON.stringify(output,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='MVC-0.5.0-C2-interaction-report.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+ globalThis.addEventListener('pagehide',()=>{activeAbort?.abort();dispose()},{once:true});
+}
+const C2_INTERACTION_CATALOG={"schema":"mvc.interaction.catalog/1","build":"0.5.0-c.2","context":"finite-interaction-diagnostic-only","engine":"@pkmn/sim@0.11.3","baseline":7,"workerBaseSha":"86d2c31091208b46fa0837e940c212f3aee3cc3d5541f4fe6833996666ab0366","c1WorkerSha":"b98b14a8a1333461771c8d590b1d2bf9c2afd2c69868127725fc319a3bba95ea","c1CatalogDigest":"0e8860b490e2b2d3ac1a47cc3c3f7fe6da7d28fd67a6008bf4f8d21796533480","b1CatalogDigest":"d0e08d70cb3867c91089ef940b0276cdf8d81c049cb108c5aacaccf33a6d9a75","b2CatalogDigest":"cd1d01e183466b62ec42332ac696da294614d3c5f800bdbb58acaae7773ab28b","snapshotHash":"490c1c1e37f8fc386c48594e719ec68ca1e777b867efa9a29c5a6bc185bdaabc","economyHash":"072ac2af179bf534a3adb7d5dabebc9a83289b7e64c1f99827e1556a384a7c0d","runtimeSourceSha":"97f710ca7399134018b35354079f6136fba45066571457c9ca0c4dddf5b56cdd","fixtureSourceSha":"f42ab0061c6ca2eb89fa2d01fd0fcc400a742f45a42546126f4111dda06794dd","handlers":[{"stableId":"pokemon:11","id":"waterabsorb","name":"Water Absorb","recordHash":"0ca8bb22842150d5f22376b51874002de6f399025dcf5b210f816c8caed76d5e","version":"0.5.0-c.2","scope":"finite-gen7-interaction-fixtures","implementation":"pinned-native-callbacks"},{"stableId":"pokemon:10","id":"voltabsorb","name":"Volt Absorb","recordHash":"59fe77e968198d0aa53c9aa26c3d4be8c3909b13d690fe9630020abf99ae81ad","version":"0.5.0-c.2","scope":"finite-gen7-interaction-fixtures","implementation":"pinned-native-callbacks"},{"stableId":"pokemon:5","id":"sturdy","name":"Sturdy","recordHash":"50d66e369f52469ce8c3f1a3a9f627a67902ed0a5d670307a1acfadf1e43043d","version":"0.5.0-c.2","scope":"finite-gen7-interaction-fixtures","implementation":"pinned-native-callbacks"},{"stableId":"pokemon:15","id":"insomnia","name":"Insomnia","recordHash":"757d51d90ffa54502fc4873c11de2f9f2edfeb1bfeb028662058482065eb0817","version":"0.5.0-c.2","scope":"finite-gen7-interaction-fixtures","implementation":"pinned-native-callbacks"},{"stableId":"pokemon:36","id":"trace","name":"Trace","recordHash":"1596d04ce83746a0f58efe9c87ce4715d35a2c48716a8e69592d68ea50bfe033","version":"0.5.0-c.2","scope":"finite-gen7-interaction-fixtures","implementation":"corresponding-slot adapter"},{"stableId":"pokemon:104","id":"moldbreaker","name":"Mold Breaker","recordHash":"56de8ab61e0e869e830321065af428540ee1681defd500e6c1227810c9347704","version":"0.5.0-c.2","scope":"finite-gen7-interaction-fixtures","implementation":"pinned-native-callbacks"},{"stableId":"pokemon:46","id":"pressure","name":"Pressure","recordHash":"0f840c5378d282d7a11ef1ca6bd6126dd245a7c3d2bd775f3f2fe3f3078704a8","version":"0.5.0-c.2","scope":"finite-gen7-interaction-fixtures","implementation":"pinned-native-callbacks"},{"stableId":"pokemon:66","id":"blaze","name":"Blaze","recordHash":"ab8765bbc6a56c7a7b1919d8854664a1d2497b6816dec063f513b3e68de88fb1","version":"0.5.0-c.2","scope":"finite-gen7-interaction-fixtures","implementation":"pinned-native-callbacks"},{"stableId":"pokemon:67","id":"torrent","name":"Torrent","recordHash":"d7e75f4edccca0993bf6681584e0e149e3372ad06ee0a6e71c146e744e642bf4","version":"0.5.0-c.2","scope":"finite-gen7-interaction-fixtures","implementation":"pinned-native-callbacks"},{"stableId":"diagnostic:c2-gas-source","id":"mvcc2gas","name":"MVC C2 Gas","recordHash":null,"version":"0.5.0-c.2","scope":"diagnostic-only","implementation":"approved other-combatant dual-slot suppression rule; no registry assignment"}],"item":{"stableId":"item:ability-shield","recordHash":"3afa9a9e5c1501050c1fba85b7c714a4d04e96e3d8656040fb9b529cc90b9b0d","rawRecordHash":"45883191429a3f3be27728b91e462922532745b40a3c7b84737ebf5a8d51a6e8","implementation":"native SetAbility protection + scoped dual-slot suppression/bypass checks"},"gasId":"mvcc2gas","seed":[1,2,3,4],"moves":["skillswap","roleplay","gastroacid","watergun","thundershock","splash","scratch","ember","protect"],"rules":{"persistent":false,"offenseRule":false,"gasRegistry":false,"conditionalReselection":false,"holds":["conditional-passive temporary replacement","gas holder second slot","unsuppressible/special abilities","swap/copy under suppression","Gas replacement/copy","Trace or Role Play protected/suppressed donor","Gastro Acid on Gas source","Gas holder item","replacement creating/removing duplicate","unequal simultaneous priority and overlapping callbacks","advanced formats and other items"]},"digest":"c8e5ad2710645a12d6020e6e0837639eb28054a7a8b09120cadc3b1b224ccb64"};
 // MVC-extension/index-source.js
 var context = () => globalThis.SillyTavern.getContext();
 async function load(name, json = true) {
@@ -4415,7 +4499,7 @@ async function mount() {
     parent.append(node);
     return node;
   };
-  add("h4", "Mega-Verse Companion 0.5.0-C1 \u2014 Worker runtime " + MVC_VERSION);
+  add("h4", "Mega-Verse Companion 0.5.0-C2 \u2014 Worker runtime " + MVC_VERSION);
   const status = add("p", "Loading frozen references\u2026");
   status.setAttribute("role", "status");
   try {
@@ -4855,6 +4939,7 @@ async function mount() {
     await battleUI.initialize();
     mountProjectionPanel({host:panel,core,catalog:B2_PROJECTION_CATALOG,workerSha:"000d73724e33ee68916b2d35cc5228a791e280fcbb37935500fce5b61fd7491b",workerBytes:6638515,assetURL:new URL("./projection-worker.js",import.meta.url),fingerprint,verifyReport:verifyProjectionReport});
     mountDualPanel({host:panel,core,catalog:C1_DUAL_CATALOG,workerSha:"b98b14a8a1333461771c8d590b1d2bf9c2afd2c69868127725fc319a3bba95ea",workerBytes:6632580,assetURL:new URL("./dual-slot-worker.js",import.meta.url),referenceDigest:"faa4000354ff3242c315a05872e9b44ac0b20de9e6a9fec60ce5b53074708596",fingerprint,verifyReport:verifyDualReport});
+    mountInteractionPanel({host:panel,core,catalog:C2_INTERACTION_CATALOG,workerSha:"e4a2c5b2f7e43d1c82b90816a17097efa9450654f77cf22a46bf49a5a631b507",workerBytes:6651344,assetURL:new URL("./interaction-worker.js",import.meta.url),referenceDigest:"f836d445109caabde4a5741b14ca20e312117d8815488ea97bd21d80069d4e12",fingerprint,verifyReport:verifyInteractionReport});
     await probe();
   } catch (error2) {
     status.textContent = "MVC unavailable. " + error2.message;

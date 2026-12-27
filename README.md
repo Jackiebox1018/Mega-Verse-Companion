@@ -1,19 +1,14 @@
-# MVC 0.5.0-C1 — Independent ability/passive dispatch test (PRIVATE DEVELOPMENT)
+# MVC 0.5.0-C2 — Ability/passive interactions (PRIVATE DEVELOPMENT)
 
-C1 adds a separate controlled dual-slot diagnostic Worker. It runs actual Gen VII simulator turns and instrumented callbacks, not a production or campaign battle. Neither original registry ability handlers nor extra Pokémon are newly authorized. The B1 campaign panel and B2 projection panel/Workers are retained unchanged.
+C2 adds a separate finite diagnostic Worker for approved dual-slot interaction rules. Actual native Gen VII fixture moves and selected ability callbacks run; no real player avatar or campaign battle runs. No new campaign ability permissions. Gas is a diagnostic source only, not a new registry ability. B1, B2 and C1 Workers/panels remain unchanged.
 
 ## Upgrade
+1. Finish or explicitly discard/clean previous disposable campaigns on their originating version. Export important saves. Do not install duplicate MVC copies.
+2. Replace the MVC extension folder using the Test-Extension ZIP root. Keep all FOUR Worker files beside index.js. Leave MVE alone.
+3. Fully restart TauriTavern/SillyTavern. Header: **Mega-Verse Companion 0.5.0-C2 — Worker runtime 0.4.0-rc.1**.
+4. Scroll to **MVC 0.5.0-C2 — Ability and passive interaction test**.
+5. Press **Run C2 ability/passive interaction test**. Wait for the fixed 25-battle diagnostic/replay. No save selection required.
+6. Expected: **PASS — 25 battle scenarios, 95 assertions, 7 held cases, 125 deterministic checkpoints; native parity and replay exact. No saves changed.**
+7. Press **Export C2 interaction report (JSON)** and send the JSON. If STOPPED, screenshot the error and stop. Reinstall the complete ZIP root if Worker missing or SHA mismatch.
 
-1. Finish/explicitly discard and clean any previous disposable campaign on its originating version. Export important saves. One device/tab; no duplicate MVC installations.
-2. Replace main MVC extension folder contents with this Test-Extension ZIP root (all three Worker files beside index.js). Keep MVE and approved data as installed.
-3. Fully restart TauriTavern/SillyTavern. Main header **Mega-Verse Companion 0.5.0-C1 — Worker runtime 0.4.0-rc.1**. B1 and B2 panel labels remain their own identities by design.
-
-## New C1 test
-
-1. Scroll to **MVC 0.5.0-C1 — Independent ability/passive dispatch test**.
-2. Press **Run C1 dual-slot dispatch test**. No save selection or disposable timelines needed. The fixed fixture exercises real simulator switch-in, two-hit action, switch out, reentry, faint and forced replacement. All actions are predeclared test inputs only.
-3. Expected: **PASS — 71 slot activations, 8 deterministic checkpoints; native parity and replay exact. No saves changed.**
-4. Press **Export C1 dual-slot report (JSON)** and send the JSON. The exact deterministic report verification also tests source/target attribution, main-before-passive, separate state and once-per-battle counters, duplicate rejection, relay/blocking, native cross-owner tie RNG and native single-slot parity.
-5. If STOPPED, screenshot error and stop. Reinstall the complete root contents if Worker asset missing or SHA mismatch. No campaign editing needed.
-
-The 71 callbacks include diagnostic-only real simulator lifecycle/move/hit events and explicit test relay/ordering events (38 main, 33 passive); they do not imply 71 implemented registry abilities. No actual MVE custom ability execution, Skill Swap, Trace, Role Play, Gastro Acid, Neutralizing Gas, Mold Breaker/passive bypass, Ability Shield or Offense Rule implementation yet. Unequal simultaneous priorities held for creator clarification. No new production execution or persistence. Keep third-party notices; private testing only.
+Test covers Skill Swap, Role Play, corresponding-slot Trace, Gastro Acid, Gas-source suppression, Ability Shield, eligible Mold Breaker bypass, temporary cleanup, native parity, scope rejection and deterministic replay. The seven held cases are expected rejections, NOT failures. No full Gas registry definition, arbitrary conditional-passive replacement, Offense Rule, full custom ability coverage or persistence changes. Preserve credits/notices; private testing only.

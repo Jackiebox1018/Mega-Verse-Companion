@@ -1,9 +1,9 @@
 {
-  "release": "0.5.0-C1",
-  "version": "0.5.0-c.1",
+  "release": "0.5.0-C2",
+  "version": "0.5.0-c.2",
   "channel": "private-development-test",
   "date": "2026-12-26",
-  "hostBuild": "0.5.0-c.1",
+  "hostBuild": "0.5.0-c.2",
   "runtimeBuild": "0.4.0-rc.1",
   "engine": "@pkmn/sim@0.11.3",
   "baseline": 7,
@@ -15,8 +15,8 @@
   "snapshotHash": "490c1c1e37f8fc386c48594e719ec68ca1e777b867efa9a29c5a6bc185bdaabc",
   "economyHash": "072ac2af179bf534a3adb7d5dabebc9a83289b7e64c1f99827e1556a384a7c0d",
   "parent": {
-    "filename": "MVC-0.5.0-B2-Development.zip",
-    "sha256": "4f1db56fe514091ea58c0f29ee1e52541f6b388ee7dc8017fa221e485c95be3f"
+    "filename": "MVC-0.5.0-C1-Development.zip",
+    "sha256": "84a0d067e7bf9bcfaea10146c8bf6c46a8ba075008313aa7a275f82ab16a437e"
   },
   "execution": {
     "schema": "mvc.execution.catalog/1",
@@ -35,11 +35,12 @@
     "workerByteIdentical": true,
     "coreAndDataByteIdentical": true,
     "guardSourceHash": "96f46b0f814bfb7ba71485adb6931e71627335ec7bbdb315ac43ea9347b824e0",
-    "mainSha256": "ea51335c49b089b53aec3f05e4d563a67e82cb348f3c2f7331e71003f56d0769",
+    "mainSha256": "a52d9ed6c8ac5028faafb1eea25a5aa592b41fb7d0e63f142a3c5d10dbabd206",
     "freshSimulatorRebuild": false,
     "workerEnforcesB1BindingDirectly": false,
     "projectionWorkerSeparate": true,
-    "dualWorkerSeparate": true
+    "dualWorkerSeparate": true,
+    "interactionWorkerSeparate": true
   },
   "verification": {
     "freshFoundationChecks": 7,
@@ -48,13 +49,17 @@
     "freshB2ProjectionGroups": 19,
     "freshC1DualSlotGroups": 21,
     "freshIntegratedPanelGroup": 1,
-    "freshTotal": 195,
+    "freshTotal": 225,
     "dependencyBackedRC1GroupsNotRerun": 23,
     "B1iOSAccepted": true,
     "B2iOSAccepted": true,
-    "actualC1iOS": false,
+    "actualC1iOS": true,
     "actualC1Windows": false,
-    "actualChromiumC1": false
+    "actualChromiumC1": false,
+    "freshC2InteractionGroups": 30,
+    "actualC2iOS": false,
+    "actualC2Windows": false,
+    "actualChromiumC2": false
   },
   "persistentCampaignHostBuild": "0.5.0-b.1",
   "projection": {
@@ -88,5 +93,37 @@
     "journalSteps": 6,
     "approvedMechanicsEnabled": 0,
     "campaignExecutionAuthorized": false
+  },
+  "interaction": {
+    "schema": "mvc.interaction.catalog/1",
+    "context": "finite-interaction-diagnostic-only",
+    "catalogDigest": "c8e5ad2710645a12d6020e6e0837639eb28054a7a8b09120cadc3b1b224ccb64",
+    "referenceReportDigest": "f836d445109caabde4a5741b14ca20e312117d8815488ea97bd21d80069d4e12",
+    "fixtureDigest": "9b6be98960f93ebcd9decea3a42bbb062f2496e1958edbaf6c591ebf56b5b0a3",
+    "worker": {
+      "bytes": 6651344,
+      "sha256": "e4a2c5b2f7e43d1c82b90816a17097efa9450654f77cf22a46bf49a5a631b507"
+    },
+    "cases": 25,
+    "checks": 95,
+    "checkpoints": 125,
+    "callbacks": 652,
+    "heldCases": 7,
+    "gasRegistryEntryCreated": false,
+    "approvedMechanicsPromoted": 0,
+    "campaignExecutionAuthorized": false,
+    "holds": [
+      "conditional-passive temporary replacement",
+      "gas holder second slot",
+      "unsuppressible/special abilities",
+      "swap/copy under suppression",
+      "Gas replacement/copy",
+      "Trace or Role Play protected/suppressed donor",
+      "Gastro Acid on Gas source",
+      "Gas holder item",
+      "replacement creating/removing duplicate",
+      "unequal simultaneous priority and overlapping callbacks",
+      "advanced formats and other items"
+    ]
   }
 }
